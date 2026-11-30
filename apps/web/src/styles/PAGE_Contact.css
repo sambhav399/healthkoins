@@ -1,0 +1,114 @@
+@reference "@healthkoins/design/globals.css";
+
+@layer {
+  #page-contact.contact-page {
+    @apply flex flex-col gap-12 sm:gap-16;
+
+    .card-icon {
+      @apply mb-4 inline-flex size-12 shrink-0 items-center justify-center;
+      @apply rounded-2xl bg-primary/15 text-chart-2 dark:text-primary;
+
+      svg {
+        @apply size-6;
+      }
+    }
+
+    .section-title {
+      @apply font-serif font-700 text-heading-5 sm:text-heading-4;
+    }
+
+    .section-description {
+      @apply mt-2 text-body-2 text-muted-foreground;
+    }
+
+    .contact-grid {
+      @apply grid list-none gap-5 p-0 md:grid-cols-2;
+
+      .contact-card {
+        @apply flex h-full flex-col items-start p-6;
+        @apply rounded-4xl border border-border bg-card;
+        @apply transition-colors hover:border-primary;
+
+        .card-title {
+          @apply font-serif text-heading-6 font-700;
+        }
+
+        .card-description {
+          @apply mt-3 mb-6 flex-1 text-body-3 text-muted-foreground;
+        }
+      }
+    }
+
+    .help-section {
+      @apply grid items-center gap-8 lg:grid-cols-2 lg:gap-12;
+
+      .help-copy {
+        @apply flex flex-col items-start;
+
+        .cta-label {
+          @apply mb-2 text-label-3 font-700 text-chart-2 dark:text-primary;
+        }
+
+        .section-description {
+          @apply mb-6;
+        }
+      }
+
+      .help-questions {
+        @apply flex list-none flex-col gap-3 p-0;
+
+        .question-link {
+          @apply flex items-center justify-between gap-4 px-5 py-4;
+          @apply rounded-2xl border border-transparent bg-secondary;
+          @apply text-label-2 font-600 transition-colors hover:border-primary;
+          @apply dark:bg-secondary/60;
+
+          svg {
+            @apply size-4 shrink-0 text-chart-2 dark:text-primary;
+          }
+        }
+      }
+    }
+
+    .social-section {
+      @apply flex flex-col items-start gap-6;
+      @apply md:flex-row md:items-center md:justify-between;
+
+      .social-links {
+        @apply flex list-none flex-wrap gap-2 p-0;
+
+        .social-link {
+          @apply inline-flex items-center gap-1 rounded-full border border-border;
+          @apply px-4 py-2 text-label-3 font-600 transition-colors;
+          @apply hover:border-primary;
+
+          svg {
+            @apply size-4 text-chart-2 dark:text-primary;
+          }
+        }
+      }
+    }
+
+    .expect-section {
+      .section-title {
+        @apply mb-6;
+      }
+
+      .expect-list {
+        @apply grid list-none gap-8 p-0 md:grid-cols-3;
+
+        .expect-item {
+          @apply flex flex-col items-start;
+
+          .expect-title {
+            @apply font-serif text-heading-6 font-700;
+          }
+
+          .expect-text {
+            @apply mt-2 text-body-3 text-muted-foreground;
+          }
+        }
+      }
+    }
+  }
+}

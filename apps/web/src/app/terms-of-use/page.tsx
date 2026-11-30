@@ -5,6 +5,7 @@ import {
 } from '@healthkoins/config/DataTermsOfUse';
 import ROUTES from '@/constants/ROUTES';
 import { renderText } from '@/utils/renderText';
+import { toSectionId } from '@/utils/toSectionId';
 import DataLayout from '../../components/DataLayout';
 
 export const metadata = {
@@ -52,10 +53,14 @@ export default function TermsOfUse() {
       description={ROUTES.TERMS_OF_USE.description}
       label={ROUTES.TERMS_OF_USE.label}
       lastUpdated={lastUpdated}
+      navigation={data.map(({ title }) => ({
+        id: toSectionId(title),
+        label: title
+      }))}
     >
       <ol className="data-list">
         {data.map(({ title, data: content }) => (
-          <li key={title} className="data-list-item">
+          <li key={title} id={toSectionId(title)} className="data-list-item">
             <h2 className="item-title">{title}</h2>
             {renderContent(content)}
           </li>

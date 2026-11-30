@@ -1,21 +1,25 @@
 export type Type_PrivacyPolicyList = {
-  title?: string;
-  type: 'ordered' | 'unordered';
-  data: string[];
+  readonly title?: string;
+  readonly type: 'ordered' | 'unordered';
+  readonly data: readonly string[];
 };
 
 export type Type_PrivacyPolicySection = {
-  title: string;
-  data: (string | Type_PrivacyPolicyList | Type_PrivacyPolicySection)[];
+  readonly title: string;
+  readonly data: readonly (
+    | string
+    | Type_PrivacyPolicyList
+    | Type_PrivacyPolicySection
+  )[];
 };
 
 export type Type_DataPrivacyPolicy = {
-  lastUpdated: string;
-  description: string;
-  data: Type_PrivacyPolicySection[];
+  readonly lastUpdated: string;
+  readonly description: string;
+  readonly data: readonly Type_PrivacyPolicySection[];
 };
 
-export const DataPrivacyPolicy: Type_DataPrivacyPolicy = {
+export const DataPrivacyPolicy = {
   lastUpdated: 'May 10, 2026',
   description:
     'This Privacy Policy explains how HealthKoins ("we," "us," or "our") collects, uses, stores, and protects your personal information when you use our mobile application, website (healthkoins.com), and related services (collectively, the "Service"). By using the Service, you agree to the practices described in this policy.',
@@ -237,4 +241,4 @@ export const DataPrivacyPolicy: Type_DataPrivacyPolicy = {
       ]
     }
   ]
-};
+} as const satisfies Type_DataPrivacyPolicy;

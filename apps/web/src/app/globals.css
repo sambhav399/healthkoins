@@ -133,18 +133,39 @@
 
 @layer {
   #action-reveal-banner.action-reveal-banner {
-    @apply relative isolate mt-24 overflow-hidden rounded-3xl border border-border bg-card p-8 text-center sm:p-16;
+    @apply relative isolate mt-12 flex flex-col items-start overflow-hidden;
+    @apply px-6 pt-10 pb-24 sm:items-center sm:px-8 sm:pt-14 sm:pb-36 lg:pb-44;
+    @apply rounded-4xl border border-border bg-secondary dark:bg-secondary/60;
+    @apply text-left sm:text-center;
 
     .banner-content {
-      @apply relative z-10 mx-auto max-w-3xl;
+      @apply flex flex-col items-start gap-4 sm:items-center;
 
       .banner-title {
-        @apply mb-6 text-heading-3 font-600 sm:text-heading-2;
+        @apply font-serif font-700 leading-tight text-balance;
+        @apply text-heading-3 sm:text-heading-2;
+
+        span {
+          @apply text-chart-2 dark:text-primary;
+        }
       }
 
       .banner-description {
-        @apply mx-auto mb-10 max-w-xl text-body-3 sm:text-body-2;
+        @apply mb-4 text-body-2 text-pretty text-muted-foreground sm:text-body-1;
       }
+
+      .download-actions {
+        @apply justify-start gap-3 sm:justify-center;
+
+        .download-store-image {
+          @apply h-8 w-auto sm:h-12;
+        }
+      }
+    }
+
+    .banner-image {
+      @apply pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-auto w-full;
+      @apply select-none;
     }
   }
 }
@@ -174,11 +195,11 @@
     counter-reset: data-list;
 
     .data-list-item {
-      @apply mb-12 last:mb-0;
+      @apply mb-10 last:mb-0;
       counter-reset: data-section;
 
       .item-title {
-        @apply mb-8 pb-4 text-heading-5 font-600 relative;
+        @apply mb-6 pb-3 font-serif text-heading-5 font-700 relative;
         counter-increment: data-list;
 
         &::after {

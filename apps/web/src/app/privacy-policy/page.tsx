@@ -5,6 +5,7 @@ import {
 } from '@healthkoins/config/DataPrivacyPolicy';
 import ROUTES from '@/constants/ROUTES';
 import { renderText } from '@/utils/renderText';
+import { toSectionId } from '@/utils/toSectionId';
 import DataLayout from '../../components/DataLayout';
 
 export const metadata = {
@@ -61,10 +62,14 @@ export default function PrivacyPolicy() {
       description={ROUTES.PRIVACY_POLICY.description}
       label={ROUTES.PRIVACY_POLICY.label}
       lastUpdated={lastUpdated}
+      navigation={data.map(({ title }) => ({
+        id: toSectionId(title),
+        label: title
+      }))}
     >
       <ol className="data-list">
         {data.map(({ title, data: content }) => (
-          <li key={title} className="data-list-item">
+          <li key={title} id={toSectionId(title)} className="data-list-item">
             <h2 className="item-title">{title}</h2>
             {renderContent(content)}
           </li>

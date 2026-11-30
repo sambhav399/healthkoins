@@ -1,17 +1,17 @@
 export type Type_FAQ = {
-  question: string;
-  answer: string;
+  readonly question: string;
+  readonly answer: string;
 };
 
 export type Type_DataFAQ = {
-  lastUpdated: string;
-  data: {
-    title: string;
-    data: Type_FAQ[];
+  readonly lastUpdated: string;
+  readonly data: readonly {
+    readonly title: string;
+    readonly data: readonly Type_FAQ[];
   }[];
 };
 
-export const DataFAQ: Type_DataFAQ = {
+export const DataFAQ = {
   lastUpdated: 'May 2, 2026',
   data: [
     {
@@ -186,4 +186,4 @@ export const DataFAQ: Type_DataFAQ = {
       ]
     }
   ]
-};
+} as const satisfies Type_DataFAQ;

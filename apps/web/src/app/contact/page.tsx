@@ -1,10 +1,31 @@
 import Link from 'next/link';
 import { Config } from '@healthkoins/config';
+import { DataFAQ } from '@healthkoins/config/DataFAQ';
 import { buttonVariants } from '@healthkoins/design/components/button';
-import { Check } from '@healthkoins/design/icons';
+import {
+  ArrowRight,
+  ArrowUpRight,
+  Bug,
+  Clock,
+  Handshake,
+  Languages,
+  Lightbulb,
+  Mail,
+  ShieldCheck
+} from '@healthkoins/design/icons';
 import DataLayout from '@/components/DataLayout';
 import ROUTES from '@/constants/ROUTES';
-import '@/styles/ContactPage.css';
+import { toSectionId } from '@/utils/toSectionId';
+import '@/styles/PAGE_Contact.css';
+
+const POPULAR_QUESTIONS = DataFAQ.data
+  .flatMap((group) =>
+    group.data.slice(0, 1).map((faq) => ({
+      question: faq.question,
+      href: `${ROUTES.FAQ.href}#${toSectionId(group.title)}`
+    }))
+  )
+  .slice(0, 4);
 
 const contactOptions = [
   {
@@ -12,43 +33,50 @@ const contactOptions = [
     description:
       'For general inquiries, account support, or feedback, send us an email. We typically respond within 24–48 hours.',
     href: `mailto:${Config.email}`,
-    action: 'Send an Email'
+    action: 'Send an Email',
+    icon: Mail
   },
   {
     title: 'Report a Bug',
     description:
       'Found something that does not work right? Please email us with a description of the issue, your device model, and OS version. Screenshots help us fix things faster.',
     href: `mailto:${Config.email}?subject=Bug%20Report`,
-    action: 'Submit Bug Report'
+    action: 'Submit Bug Report',
+    icon: Bug
   },
   {
     title: 'Partnerships',
     description:
       'Interested in partnering with HealthKoins? We are open to collaborations with fitness brands, health organizations, corporate wellness programs, and content creators.',
     href: `mailto:${Config.email}?subject=Partnership%20Inquiry`,
-    action: 'Discuss Partnership'
+    action: 'Discuss Partnership',
+    icon: Handshake
   },
   {
     title: 'Feature Requests',
     description:
       'Have an idea that would make HealthKoins better? We actively listen to our community and prioritize features based on user feedback.',
     href: `mailto:${Config.email}?subject=Feature%20Request`,
-    action: 'Suggest a Feature'
+    action: 'Suggest a Feature',
+    icon: Lightbulb
   }
 ];
 
 const expectations = [
   {
     title: 'Response Time',
-    text: 'We aim to respond to all emails within 24–48 hours on business days.'
+    text: 'We aim to respond to all emails within 24–48 hours on business days.',
+    icon: Clock
   },
   {
     title: 'Privacy',
-    text: 'We will never ask for your password via email. All account-related requests are verified through our secure systems.'
+    text: 'We will never ask for your password via email. All account-related requests are verified through our secure systems.',
+    icon: ShieldCheck
   },
   {
     title: 'Language',
-    text: 'Our support team communicates in English and Hindi.'
+    text: 'Our support team communicates in English and Hindi.',
+    icon: Languages
   }
 ];
 
@@ -67,83 +95,98 @@ export default function Contact() {
     >
       <div id="page-contact" className="contact-page">
         <section className="contact-section">
-          <div className="contact-grid">
-            {contactOptions.map((item) => (
-              <article key={item.title} className="contact-card">
-                <h3 className="card-title">{item.title}</h3>
-                <p className="card-description">{item.description}</p>
-                <div className="card-action">
+          <ul className="contact-grid">
+            {contactOptions.map((item) => {
+              const Icon = item.icon;
+
+              return (
+                <li key={item.title} className="contact-card">
+                  <span className="card-icon">
+                    <Icon aria-hidden={true} />
+                  </span>
+                  <h2 className="card-title">{item.title}</h2>
+                  <p className="card-description">{item.description}</p>
                   <Link
                     href={item.href}
                     className={buttonVariants({ variant: 'default' })}
                   >
                     {item.action}
                   </Link>
-                </div>
-              </article>
-            ))}
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+
+        <section className="contact-section help-section">
+          <div className="help-copy">
+            <p className="cta-label">Looking for a quick answer?</p>
+            <h2 className="section-title">Browse our help center</h2>
+            <p className="section-description">
+              Many common questions are already answered in our comprehensive
+              FAQ page, covering account setup, coin earning, rewards, health
+              data privacy, and more.
+            </p>
+            <Link
+              href={ROUTES.FAQ.href}
+              className={buttonVariants({ variant: 'default' })}
+            >
+              Visit FAQs
+            </Link>
           </div>
+          <ul className="help-questions" aria-label="Popular questions">
+            {POPULAR_QUESTIONS.map((item) => (
+              <li key={item.question}>
+                <Link href={item.href} className="question-link">
+                  <span>{item.question}</span>
+                  <ArrowRight aria-hidden={true} />
+                </Link>
+              </li>
+            ))}
+          </ul>
         </section>
 
         <section className="contact-section social-section">
-          <div className="social-header">
-            <h3 className="section-title">Follow us</h3>
+          <div className="social-copy">
+            <h2 className="section-title">Follow us</h2>
             <p className="section-description">
               Stay updated with the latest features, challenges, and community
               highlights by following us on social media.
             </p>
           </div>
-
-          <div className="social-links">
+          <ul className="social-links">
             {Config.socialLinks.map((item) => (
-              <Link
-                key={item.label}
-                href={item.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="social-link"
-              >
-                {item.label}
-              </Link>
+              <li key={item.label}>
+                <Link
+                  href={item.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="social-link"
+                >
+                  {item.label}
+                  <ArrowUpRight aria-hidden={true} />
+                </Link>
+              </li>
             ))}
-          </div>
-        </section>
-
-        <section className="contact-section cta-section">
-          <div className="cta-card">
-            <div className="cta-copy">
-              <p className="cta-label">Looking for a quick answer?</p>
-              <h3 className="cta-title">Browse our help center</h3>
-            </div>
-            <div className="cta-body">
-              <p className="cta-text">
-                Many common questions are already answered in our comprehensive
-                FAQ page, covering account setup, coin earning, rewards, health
-                data privacy, and more.
-              </p>
-              <Link
-                href={ROUTES.FAQ.href}
-                className={buttonVariants({ variant: 'default' })}
-              >
-                Visit FAQs
-              </Link>
-            </div>
-          </div>
+          </ul>
         </section>
 
         <section className="contact-section expect-section">
-          <h3 className="section-title">What to expect</h3>
+          <h2 className="section-title">What to expect</h2>
           <ul className="expect-list">
-            {expectations.map((item) => (
-              <li key={item.title} className="expect-item">
-                <span className="expect-badge">
-                  <Check aria-hidden={true} />
-                </span>
-                <div>
-                  <strong>{item.title}:</strong> {item.text}
-                </div>
-              </li>
-            ))}
+            {expectations.map((item) => {
+              const Icon = item.icon;
+
+              return (
+                <li key={item.title} className="expect-item">
+                  <span className="card-icon">
+                    <Icon aria-hidden={true} />
+                  </span>
+                  <h3 className="expect-title">{item.title}</h3>
+                  <p className="expect-text">{item.text}</p>
+                </li>
+              );
+            })}
           </ul>
         </section>
       </div>

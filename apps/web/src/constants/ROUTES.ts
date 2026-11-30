@@ -36,7 +36,7 @@ export default defineRoutes({
     badge: 'About Us',
     pageTitle: 'Making Fitness Rewarding for Everyone',
     pageDescription:
-      'HealthKoins is a fitness gamification platform that rewards you for every step you take and every calorie you burn. We believe that staying healthy should come with real incentives - not just another step counter.'
+      'HealthKoins rewards every step you take and every calorie you burn, because staying healthy should come with real incentives.'
   },
 
   BLOG: {
@@ -87,7 +87,11 @@ export default defineRoutes({
     title: 'Rankings',
     description:
       'Discover top performers, track progress, and see how members are growing their healthy habits through HealthKoins.',
-    label: 'Rankings'
+    label: 'Rankings',
+    badge: 'Live Meta-Rankings',
+    pageTitle: 'The Global Elite 100 Arena',
+    pageDescription:
+      'Compete against the most dedicated walkers worldwide. Verified steps sync every minute, updating dynamic podium positions and unlocking seasonal honors.'
   },
 
   SIGN_IN: {

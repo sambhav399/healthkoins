@@ -2,25 +2,81 @@
 
 @layer {
   #layout-auth.layout-auth {
-    @apply py-16;
+    @apply bg-secondary/50 py-12 sm:py-16 dark:bg-secondary/30;
 
     .auth-data {
-      @apply grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-4 items-center;
+      @apply grid items-center gap-8 md:grid-cols-2 lg:gap-12;
 
-      .data-image {
-        @apply object-cover h-32 md:h-full w-full pointer-events-none rounded-4xl;
-        @apply max-md:object-[0_25%];
+      .data-visual {
+        @apply relative isolate hidden md:block;
+
+        .visual-castle {
+          @apply pointer-events-none absolute left-0 top-[26%] h-auto w-1/4;
+          @apply select-none drop-shadow-xl;
+        }
+
+        .visual-landscape {
+          @apply pointer-events-none absolute inset-x-0 bottom-0 z-[1];
+          @apply h-auto w-full select-none;
+        }
+
+        .data-image {
+          @apply pointer-events-none relative mx-auto h-auto w-3/5 select-none drop-shadow-2xl;
+        }
+
+        .visual-grass {
+          @apply pointer-events-none absolute bottom-0 z-[2] h-auto w-2/5 select-none;
+
+          &.grass-left {
+            @apply left-0;
+          }
+
+          &.grass-right {
+            @apply right-0;
+          }
+        }
+
+        .visual-vault {
+          @apply pointer-events-none absolute right-2 bottom-4 z-[3] h-auto w-1/4;
+          @apply select-none drop-shadow-xl;
+        }
+
+        .visual-chip {
+          @apply absolute z-10 inline-flex items-center gap-2 px-3 py-2;
+          @apply rounded-full border border-border bg-card/90 shadow-lg backdrop-blur;
+          @apply text-label-4 font-700;
+
+          svg {
+            @apply size-4 text-chart-2 dark:text-primary;
+          }
+
+          &.chip-streak {
+            @apply left-0 top-[8%];
+          }
+
+          &.chip-verified {
+            @apply right-0 top-[22%];
+          }
+        }
+
+        .visual-badges {
+          @apply absolute left-2 bottom-[14%] z-[3] flex list-none gap-1 p-0;
+
+          .badge-image {
+            @apply size-12 object-contain drop-shadow-lg lg:size-14;
+          }
+        }
       }
 
       .data-body {
-        @apply w-full lg:max-w-2/3 mx-auto;
+        @apply w-full lg:w-2/3 mx-auto;
 
         .body-title {
-          @apply text-heading-3 mb-2 font-serif;
+          @apply font-serif font-700 text-heading-4 sm:text-heading-3;
         }
 
         .body-description {
-          @apply text-muted-foreground;
+          @apply mt-2 text-body-2 text-muted-foreground;
         }
 
         .body-content {
@@ -28,7 +84,7 @@
         }
 
         .body-footer {
-          @apply text-body-3 flex items-center justify-center gap-2;
+          @apply flex flex-wrap items-center gap-1 text-body-3 text-muted-foreground;
         }
       }
     }

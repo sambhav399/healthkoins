@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { type Type_BlogArticle } from '@healthkoins/config/DataBlog';
 import { Badge } from '@healthkoins/design/components/badge';
 import { Button } from '@healthkoins/design/components/button';
+import { ArrowRight } from '@healthkoins/design/icons';
 import ROUTES from '@/constants/ROUTES';
 import { formatBlogDate } from '@/utils/blog';
 
@@ -31,10 +32,10 @@ export default function BlogArticleList({
             className="featured-article"
           >
             <div className="featured-copy">
-              <Badge className="featured-badge">Featured article</Badge>
-              <span className="article-category">
-                {featuredArticle.category}
-              </span>
+              <div className="featured-badges">
+                <Badge>Featured article</Badge>
+                <Badge>{featuredArticle.category}</Badge>
+              </div>
               <h2 className="featured-title">{featuredArticle.title}</h2>
               <p className="featured-description">
                 {featuredArticle.description}
@@ -45,7 +46,10 @@ export default function BlogArticleList({
                 </time>
                 <span>{featuredArticle.readTime} min read</span>
               </div>
-              <span className="featured-action">Read featured article</span>
+              <span className="featured-action">
+                Read featured article
+                <ArrowRight aria-hidden={true} />
+              </span>
             </div>
           </Link>
         </section>
@@ -58,7 +62,7 @@ export default function BlogArticleList({
               href={`${ROUTES.BLOG.href}/${article.slug}`}
               className="article-card"
             >
-              <span className="article-category">{article.category}</span>
+              <Badge>{article.category}</Badge>
               <h2 className="article-title">{article.title}</h2>
               <p className="article-description">{article.description}</p>
               <div className="article-meta">
@@ -75,6 +79,8 @@ export default function BlogArticleList({
       {visibleCount < articles.length && (
         <Button
           type="button"
+          size="lg"
+          className="load-more"
           aria-controls="blog-article-grid"
           onClick={() => {
             setVisibleCount((count) => count + PAGE_SIZE);

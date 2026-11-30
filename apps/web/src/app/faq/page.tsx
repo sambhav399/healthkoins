@@ -11,6 +11,7 @@ import { buttonVariants } from '@healthkoins/design/components/button';
 import { cn } from '@healthkoins/design/lib/utils';
 import ROUTES from '@/constants/ROUTES';
 import { renderText } from '@/utils/renderText';
+import { toSectionId } from '@/utils/toSectionId';
 import '@/styles/FAQ.css';
 import DataLayout from '../../components/DataLayout';
 
@@ -27,13 +28,21 @@ export default function FAQ() {
       description={ROUTES.FAQ.pageDescription}
       label={ROUTES.FAQ.badge}
       lastUpdated={lastUpdated}
+      navigation={data.map((group) => ({
+        id: toSectionId(group.title),
+        label: group.title
+      }))}
     >
       <div id="page-faq" className="page-faq">
         <div className="data-list">
           {data.map((group) => (
-            <div className="data-list-item" key={group.title}>
+            <div
+              className="data-list-item"
+              id={toSectionId(group.title)}
+              key={group.title}
+            >
               <h2 className="item-title">{group.title}</h2>
-              <Accordion multiple={true}>
+              <Accordion multiple={true} className="faq-accordion">
                 {group.data.map((faq) => (
                   <AccordionItem key={faq.question}>
                     <AccordionTrigger>{faq.question}</AccordionTrigger>
@@ -48,11 +57,13 @@ export default function FAQ() {
         </div>
 
         <section className="faq-support">
-          <h2 className="support-title">Still Have Questions?</h2>
-          <p className="support-description">
-            If you could not find the answer you were looking for, our team is
-            happy to help.
-          </p>
+          <div className="support-copy">
+            <h2 className="support-title">Still Have Questions?</h2>
+            <p className="support-description">
+              If you could not find the answer you were looking for, our team is
+              happy to help.
+            </p>
+          </div>
           <div className="support-actions">
             <Link
               href={ROUTES.CONTACT.href}

@@ -1,36 +1,78 @@
 @reference "@healthkoins/design/globals.css";
 
 @layer {
+  html:has(#layout-data .body-navigation) {
+    @apply motion-safe:scroll-smooth;
+  }
+
   #layout-data.layout-data {
-    @apply mb-16;
+    @apply pb-12 sm:pb-16;
 
     .data-header {
-      @apply py-24 bg-primary/5 dark:bg-card;
+      @apply bg-secondary/50 pt-12 sm:pt-16 dark:bg-secondary/30;
 
-      .container {
-        .badge {
-          @apply mb-8;
-        }
+      .header-content {
+        @apply flex flex-col items-start gap-4;
 
         .header-title {
-          @apply mb-4;
-          @apply text-heading-3 lg:text-heading-2 xl:text-heading-1 font-serif;
+          @apply font-serif font-700 leading-tight text-balance;
+          @apply text-heading-3 sm:text-heading-2 lg:text-display-4;
         }
 
         .header-description {
-          @apply text-body-3 sm:text-body-2 md:text-body-1;
+          @apply text-body-2 text-pretty text-muted-foreground sm:text-body-1;
           @apply md:w-2/3;
         }
+      }
+
+      .header-image {
+        @apply pointer-events-none mt-8 h-auto w-full select-none;
       }
     }
 
     .data-body {
-      @apply py-16;
+      @apply pt-12 sm:pt-16;
+
+      .body-grid {
+        @apply grid items-start gap-10 lg:grid-cols-4;
+
+        .body-navigation {
+          @apply hidden lg:sticky lg:top-24 lg:block;
+
+          .navigation-title {
+            @apply mb-3 px-3 text-label-3 font-700 text-chart-2 dark:text-primary;
+          }
+
+          .navigation-list {
+            @apply flex list-none flex-col gap-1 p-0;
+
+            .navigation-link {
+              @apply block rounded-lg px-3 py-2 text-body-3 text-muted-foreground;
+              @apply transition-colors hover:bg-muted hover:text-foreground;
+
+              &.active {
+                @apply bg-primary/15 font-700 text-foreground;
+              }
+            }
+          }
+        }
+
+        .body-content {
+          @apply lg:col-span-3;
+
+          [id] {
+            @apply scroll-mt-24;
+          }
+        }
+      }
     }
 
     .data-footer {
+      @apply pt-10;
+
       .footer-lastUpdated {
-        @apply mt-8 text-muted-foreground text-body-3 p-4 border-t;
+        @apply border-t border-border pt-6 text-center;
+        @apply text-body-3 text-muted-foreground;
       }
     }
   }

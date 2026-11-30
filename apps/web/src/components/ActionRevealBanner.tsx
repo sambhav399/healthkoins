@@ -1,3 +1,5 @@
+import Image from 'next/image';
+import { ImageValleyManView } from '@healthkoins/design/images';
 import { ActionAppDownload } from './ActionAppDownload';
 
 export default function ActionRevealBanner() {
@@ -18,6 +20,13 @@ export default function ActionRevealBanner() {
         </p>
         <ActionAppDownload />
       </div>
+      <Image
+        src={ImageValleyManView}
+        alt=""
+        aria-hidden={true}
+        className="banner-image"
+        sizes="(max-width: 1280px) 100vw, 1280px"
+      />
     </section>
   );
 }

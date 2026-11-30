@@ -11,6 +11,7 @@ import { ArrowLeft } from '@healthkoins/design/icons';
 import DataLayout from '@/components/DataLayout';
 import ROUTES from '@/constants/ROUTES';
 import { formatBlogDate } from '@/utils/blog';
+import { toSectionId } from '@/utils/toSectionId';
 import '@/styles/Blog.css';
 
 export default function BlogLayout({ article }: { article: Type_BlogArticle }) {
@@ -96,11 +97,19 @@ export default function BlogLayout({ article }: { article: Type_BlogArticle }) {
         title={article.title}
         description={article.description}
         label={article.category}
+        navigation={article.sections.map((section) => ({
+          id: toSectionId(section.heading),
+          label: section.heading
+        }))}
       >
         <article id="page-blog-article" className="blog-article">
           <div className="article-sections">
             {article.sections.map((section) => (
-              <section key={section.heading} className="article-section">
+              <section
+                key={section.heading}
+                id={toSectionId(section.heading)}
+                className="article-section"
+              >
                 <h2 className="section-title">{section.heading}</h2>
                 <div className="article-content">
                   {renderBlogContent(section.content)}

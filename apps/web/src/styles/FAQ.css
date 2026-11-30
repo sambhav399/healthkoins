@@ -2,19 +2,29 @@
 
 @layer {
   #page-faq.page-faq {
+    .faq-accordion {
+      @apply bg-card;
+    }
+
     .faq-support {
-      @apply mt-16 rounded-2xl border border-border bg-card p-8 text-center md:p-10;
+      @apply mt-12 flex flex-col items-start gap-6 p-6 sm:p-8;
+      @apply rounded-4xl border border-border bg-secondary dark:bg-secondary/60;
+      @apply md:flex-row md:items-center md:justify-between;
 
-      .support-title {
-        @apply mb-4 text-heading-4 font-600;
-      }
+      .support-copy {
+        @apply flex flex-col gap-2;
 
-      .support-description {
-        @apply mx-auto mb-6 max-w-2xl text-body-3 text-muted-foreground;
+        .support-title {
+          @apply font-serif text-heading-5 font-700 sm:text-heading-4;
+        }
+
+        .support-description {
+          @apply text-body-2 text-muted-foreground;
+        }
       }
 
       .support-actions {
-        @apply flex flex-col justify-center gap-4 sm:flex-row;
+        @apply flex w-full shrink-0 flex-col gap-3 sm:w-auto sm:flex-row;
       }
     }
   }

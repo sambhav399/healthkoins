@@ -1,4 +1,5 @@
 import { type Metadata } from 'next';
+import Image from 'next/image';
 import Link from 'next/link';
 import { Config } from '@healthkoins/config';
 import { buttonVariants } from '@healthkoins/design/components/button';
@@ -6,15 +7,17 @@ import {
   Activity,
   Award,
   Brain,
+  Coins,
   Gift,
   ShieldCheck,
   Smartphone,
   Trophy,
   Users
 } from '@healthkoins/design/icons';
+import { ImageValleyMan } from '@healthkoins/design/images';
 import DataLayout from '@/components/DataLayout';
 import ROUTES from '@/constants/ROUTES';
-import '@/styles/AboutPage.css';
+import '@/styles/PAGE_About.css';
 
 const MISSION_PILLARS = [
   {
@@ -41,22 +44,26 @@ const PROCESS_STEPS = [
   {
     title: 'Connect Your Health Data',
     description:
-      'Download the HealthKoins app and connect it to Google Health Connect (Android) or Apple Health (iOS). We read your daily steps, active calories, and workout data - nothing more. Your health data stays on your device and is never sold to advertisers.'
+      'Download the HealthKoins app and connect it to Google Health Connect (Android) or Apple Health (iOS). We read your daily steps, active calories, and workout data - nothing more. Your health data stays on your device and is never sold to advertisers.',
+    icon: Smartphone
   },
   {
     title: 'Earn Coins Automatically',
     description:
-      'Every 1,000 steps earns you HealthKoins. Every 100 active calories burned adds more to your balance. Maintain daily streaks for bonus multipliers. Complete daily quests, join 1v1 duels, and participate in monthly community challenges for even more coins.'
+      'Every 1,000 steps earns you HealthKoins. Every 100 active calories burned adds more to your balance. Maintain daily streaks for bonus multipliers. Complete daily quests, join 1v1 duels, and participate in monthly community challenges for even more coins.',
+    icon: Coins
   },
   {
     title: 'Compete and Climb the Ranks',
     description:
-      'Your coins determine your position on the global leaderboard. Rise through 10 avatar levels - from The Wanderer to The Immortal - each with unique perks. Challenge other users to step duels, form groups, and compete in monthly challenges with real cash prizes.'
+      'Your coins determine your position on the global leaderboard. Rise through 10 avatar levels - from The Wanderer to The Immortal - each with unique perks. Challenge other users to step duels, form groups, and compete in monthly challenges with real cash prizes.',
+    icon: Trophy
   },
   {
     title: 'Redeem Real Rewards',
     description:
-      'Redeem your earned coins for Amazon vouchers worth ₹1,000 / $12 USD by hitting 30,000 seasonal coins in our 6-month game cycle. You can also use your coins to spin the reward wheel for gift cards, or compete in community challenges for UPI cash prizes.'
+      'Redeem your earned coins for Amazon vouchers worth ₹1,000 / $12 USD by hitting 30,000 seasonal coins in our 6-month game cycle. You can also use your coins to spin the reward wheel for gift cards, or compete in community challenges for UPI cash prizes.',
+    icon: Gift
   }
 ] as const;
 
@@ -147,10 +154,10 @@ export default function About() {
           className="about-section story-section"
           aria-labelledby="about-story-title"
         >
-          <h2 id="about-story-title" className="section-title">
-            Our Story
-          </h2>
           <div className="story-copy">
+            <h2 id="about-story-title" className="section-title">
+              Our Story
+            </h2>
             <p>
               HealthKoins was born from a simple observation: millions of people
               struggle to stay motivated with their fitness goals. Traditional
@@ -173,101 +180,117 @@ export default function About() {
               accurately and securely.
             </p>
           </div>
+          <Image
+            src={ImageValleyMan}
+            alt="A hiker looking out over green mountains"
+            className="story-image"
+            sizes="(max-width: 1024px) 100vw, 50vw"
+          />
         </section>
 
         <section
-          className="about-section mission-section"
+          className="about-section"
           aria-labelledby="about-mission-title"
         >
-          <h2 id="about-mission-title" className="section-title">
-            Our Mission
-          </h2>
-          <p className="mission-intro">
-            To democratize health motivation by creating a reward-based fitness
-            ecosystem that is free, accessible, and genuinely fun. We aim to
-            make physical activity a daily habit for millions of people by
-            providing meaningful incentives and a supportive community.
-          </p>
-          <ul className="mission-grid">
+          <div className="section-heading">
+            <h2 id="about-mission-title" className="section-title">
+              Our Mission
+            </h2>
+            <p className="section-description">
+              To democratize health motivation by creating a reward-based
+              fitness ecosystem that is free, accessible, and genuinely fun. We
+              aim to make physical activity a daily habit for millions of people
+              by providing meaningful incentives and a supportive community.
+            </p>
+          </div>
+          <ul className="card-grid grid-three">
             {MISSION_PILLARS.map((pillar) => {
               const Icon = pillar.icon;
 
               return (
-                <li className="mission-item" key={pillar.title}>
-                  <Icon className="mission-icon" aria-hidden={true} />
-                  <h3 className="mission-title">{pillar.title}</h3>
-                  <p className="mission-description">{pillar.description}</p>
+                <li className="info-card" key={pillar.title}>
+                  <span className="card-icon">
+                    <Icon aria-hidden={true} />
+                  </span>
+                  <h3 className="card-title">{pillar.title}</h3>
+                  <p className="card-description">{pillar.description}</p>
                 </li>
               );
             })}
           </ul>
         </section>
 
-        <section
-          className="about-section steps-section"
-          aria-labelledby="about-steps-title"
-        >
-          <h2 id="about-steps-title" className="section-title">
-            How HealthKoins Works
-          </h2>
-          <ol className="steps-list">
-            {PROCESS_STEPS.map((step) => (
-              <li className="step-item" key={step.title}>
-                <div className="step-copy">
-                  <h3 className="step-title">{step.title}</h3>
-                  <p className="step-description">{step.description}</p>
-                </div>
-              </li>
-            ))}
+        <section className="about-section" aria-labelledby="about-steps-title">
+          <div className="section-heading">
+            <h2 id="about-steps-title" className="section-title">
+              How HealthKoins Works
+            </h2>
+          </div>
+          <ol className="card-grid grid-two">
+            {PROCESS_STEPS.map((step) => {
+              const Icon = step.icon;
+
+              return (
+                <li className="info-card" key={step.title}>
+                  <span className="card-icon">
+                    <Icon aria-hidden={true} />
+                  </span>
+                  <h3 className="card-title">{step.title}</h3>
+                  <p className="card-description">{step.description}</p>
+                </li>
+              );
+            })}
           </ol>
         </section>
 
         <section
-          className="about-section features-section"
+          className="about-section"
           aria-labelledby="about-features-title"
         >
-          <h2 id="about-features-title" className="section-title">
-            What Makes HealthKoins Different
-          </h2>
-          <ul className="features-grid">
+          <div className="section-heading">
+            <h2 id="about-features-title" className="section-title">
+              What Makes HealthKoins Different
+            </h2>
+          </div>
+          <ul className="card-grid grid-three">
             {DIFFERENTIATORS.map((feature) => {
               const Icon = feature.icon;
 
               return (
-                <li className="feature-item" key={feature.title}>
-                  <Icon className="feature-icon" aria-hidden={true} />
-                  <h3 className="feature-title">{feature.title}</h3>
-                  <p className="feature-description">{feature.description}</p>
+                <li className="info-card" key={feature.title}>
+                  <span className="card-icon">
+                    <Icon aria-hidden={true} />
+                  </span>
+                  <h3 className="card-title">{feature.title}</h3>
+                  <p className="card-description">{feature.description}</p>
                 </li>
               );
             })}
           </ul>
         </section>
 
-        <section
-          className="about-section values-section"
-          aria-labelledby="about-values-title"
-        >
-          <h2 id="about-values-title" className="section-title">
-            Our Values
-          </h2>
-          <ul className="values-grid">
+        <section className="about-section" aria-labelledby="about-values-title">
+          <div className="section-heading">
+            <h2 id="about-values-title" className="section-title">
+              Our Values
+            </h2>
+          </div>
+          <ul className="card-grid grid-two">
             {VALUES.map((value) => (
-              <li className="value-item" key={value.title}>
-                <h3 className="value-title">{value.title}</h3>
-                <p className="value-description">{value.description}</p>
+              <li className="info-card" key={value.title}>
+                <h3 className="card-title">{value.title}</h3>
+                <p className="card-description">{value.description}</p>
               </li>
             ))}
           </ul>
         </section>
 
-        <section
-          className="about-section stats-section"
-          aria-labelledby="about-stats-title"
-        >
-          <h2 id="about-stats-title" className="section-title">
-            HealthKoins by the Numbers
-          </h2>
+        <section className="about-section" aria-labelledby="about-stats-title">
+          <div className="section-heading">
+            <h2 id="about-stats-title" className="section-title">
+              HealthKoins by the Numbers
+            </h2>
+          </div>
           <ul className="stats-grid">
             {PLATFORM_STATS.map((stat) => (
               <li className="stat-item" key={stat.label}>
@@ -294,13 +317,13 @@ export default function About() {
           <div className="cta-actions">
             <Link
               href={ROUTES.CONTACT.href}
-              className={buttonVariants({ variant: 'default' })}
+              className={buttonVariants({ variant: 'default', size: 'lg' })}
             >
               Contact Us
             </Link>
             <Link
               href={ROUTES.FAQ.href}
-              className={buttonVariants({ variant: 'outline' })}
+              className={buttonVariants({ variant: 'outline', size: 'lg' })}
             >
               Read FAQs
             </Link>

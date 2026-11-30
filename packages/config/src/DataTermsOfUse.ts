@@ -1,20 +1,20 @@
 export type Type_TermsList = {
-  title?: string;
-  type: 'ordered' | 'unordered';
-  data: string[];
+  readonly title?: string;
+  readonly type: 'ordered' | 'unordered';
+  readonly data: readonly string[];
 };
 
 export type Type_TermsSection = {
-  title: string;
-  data: (string | Type_TermsList)[];
+  readonly title: string;
+  readonly data: readonly (string | Type_TermsList)[];
 };
 
 export type Type_DataTermsOfUse = {
-  lastUpdated: string;
-  data: Type_TermsSection[];
+  readonly lastUpdated: string;
+  readonly data: readonly Type_TermsSection[];
 };
 
-export const DataTermsOfUse: Type_DataTermsOfUse = {
+export const DataTermsOfUse = {
   lastUpdated: 'May 2, 2026',
   data: [
     {
@@ -160,4 +160,4 @@ export const DataTermsOfUse: Type_DataTermsOfUse = {
       ]
     }
   ]
-};
+} as const satisfies Type_DataTermsOfUse;

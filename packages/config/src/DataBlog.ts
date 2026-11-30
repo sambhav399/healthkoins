@@ -1,38 +1,38 @@
 export type Type_BlogSection = {
-  heading: string;
-  content: string;
+  readonly heading: string;
+  readonly content: string;
 };
 
 export type Type_BlogFAQ = {
-  q: string;
-  a: string;
+  readonly q: string;
+  readonly a: string;
 };
 
 export type Type_BlogSource = {
-  text: string;
-  url?: string;
+  readonly text: string;
+  readonly url?: string;
 };
 
 export type Type_BlogArticle = {
-  slug: string;
-  title: string;
-  description: string;
-  keywords: string[];
-  category: string;
-  featured?: boolean;
-  publishDate: string;
-  readTime: number;
-  sections: Type_BlogSection[];
-  faq: Type_BlogFAQ[];
-  sources: Type_BlogSource[];
+  readonly slug: string;
+  readonly title: string;
+  readonly description: string;
+  readonly keywords: readonly string[];
+  readonly category: string;
+  readonly featured?: boolean;
+  readonly publishDate: string;
+  readonly readTime: number;
+  readonly sections: readonly Type_BlogSection[];
+  readonly faq: readonly Type_BlogFAQ[];
+  readonly sources: readonly Type_BlogSource[];
 };
 
 export type Type_DataBlog = {
-  lastUpdated: string;
-  data: Type_BlogArticle[];
+  readonly lastUpdated: string;
+  readonly data: readonly Type_BlogArticle[];
 };
 
-export const DataBlog: Type_DataBlog = {
+export const DataBlog = {
   lastUpdated: 'November 14, 2026',
   data: [
     {
@@ -3112,4 +3112,4 @@ For users of HealthKoins, the platform automatically converts your tracked steps
       ]
     }
   ]
-};
+} as const satisfies Type_DataBlog;

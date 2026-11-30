@@ -1,14 +1,16 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { DataBlog } from '@healthkoins/config/DataBlog';
-import { DataFAQ } from '@healthkoins/config/DataFAQ';
+import { DataFAQ, type Type_FAQ } from '@healthkoins/config/DataFAQ';
 import {
   Accordion,
   AccordionContent,
   AccordionItem,
   AccordionTrigger
 } from '@healthkoins/design/components/accordion';
+import { Badge } from '@healthkoins/design/components/badge';
 import { buttonVariants } from '@healthkoins/design/components/button';
+import { Progress } from '@healthkoins/design/components/progress';
 import {
   Activity,
   ArrowRight,
@@ -20,13 +22,27 @@ import {
   Trophy,
   Watch
 } from '@healthkoins/design/icons';
-import { ImageAuth } from '@healthkoins/design/images';
+import {
+  ImageGrass1,
+  ImageGrass2,
+  ImageMountains,
+  ImageRank1,
+  ImageRank2,
+  ImageRank3,
+  ImageRank4,
+  ImageRank5,
+  ImageRunner,
+  ImageValleyManView,
+  ImageValleyView,
+  ImageVault,
+  LogoImageAmazon
+} from '@healthkoins/design/images';
 import { cn } from '@healthkoins/design/lib/utils';
 import { ActionAppDownload } from '@/components/ActionAppDownload';
 import HomeEarningsCalculator from '@/components/HomeEarningsCalculator';
 import ROUTES from '@/constants/ROUTES';
 import { renderText } from '@/utils/renderText';
-import '@/styles/HomePage.css';
+import '@/styles/PAGE_Home.css';
 
 export const metadata = {
   title: ROUTES.HOME.title,
@@ -37,7 +53,13 @@ const ARTICLES = [...DataBlog.data]
   .sort((a, b) => b.publishDate.localeCompare(a.publishDate))
   .slice(0, 3);
 
-const HOME_FAQS = DataFAQ.data.flatMap((group) => group.data).slice(0, 4);
+const HOME_FAQS: readonly Type_FAQ[] = (() => {
+  const faqs: Type_FAQ[] = [];
+  for (const group of DataFAQ.data) {
+    faqs.push(...group.data);
+  }
+  return faqs.slice(0, 4);
+})();
 
 const FEATURES = [
   {
@@ -46,15 +68,15 @@ const FEATURES = [
     title: '6-Month Seasons & Vouchers',
     description:
       'Hit 30,000 coins across your 180-day season to claim a ₹1,000 / $12 USD Amazon Gift Voucher. Seasonal resets keep leaderboards fresh and competitive.',
-    pillars: 'Pillars: Goal Gradient • Real Rewards'
+    pillars: ['Goal Gradient', 'Real Rewards']
   },
   {
     icon: <Trophy className="feature-icon-symbol" aria-hidden={true} />,
     badge: 'PvP & AI Duels',
     title: '1v1 Battle Arena',
     description:
-      'Challenge rivals or train against &ldquo;The Ranger&rdquo; AI bot. Our interactive tug-of-war step meter reflects every footstep in real-time.',
-    pillars: 'Pillars: Social Facilitation • Real-time Sync'
+      'Challenge rivals or train against “The Ranger” AI bot. Our interactive tug-of-war step meter reflects every footstep in real-time.',
+    pillars: ['Social Facilitation', 'Real-time Sync']
   },
   {
     icon: <Watch className="feature-icon-symbol" aria-hidden={true} />,
@@ -62,7 +84,7 @@ const FEATURES = [
     title: 'Universal Smartwatch Sync',
     description:
       'Connect Apple Watch, Garmin, Zepp / Amazfit, Fitbit, Noise, and boAt via Google Health Connect and Apple HealthKit. Zero battery drain.',
-    pillars: 'Pillars: Multi-Device • Deduplicated Steps'
+    pillars: ['Multi-Device', 'Deduplicated Steps']
   },
   {
     icon: <Activity className="feature-icon-symbol" aria-hidden={true} />,
@@ -70,7 +92,7 @@ const FEATURES = [
     title: 'Avatar Evolution',
     description:
       'Turn consistent movement into visible progress as your activity earns coins and advances your avatar.',
-    pillars: 'Pillars: RPG Identity • Prestige Resets'
+    pillars: ['RPG Identity', 'Prestige Resets']
   },
   {
     icon: <Bot className="feature-icon-symbol" aria-hidden={true} />,
@@ -78,7 +100,7 @@ const FEATURES = [
     title: 'AI Health Insights',
     description:
       'Receive personalized activity insights, recovery scores, and metabolic breakdown calculated from your daily steps and active caloric expenditure.',
-    pillars: 'Pillars: Evidence-Based • Calorie Burn Analytics'
+    pillars: ['Evidence-Based', 'Calorie Burn Analytics']
   },
   {
     icon: <Flame className="feature-icon-symbol" aria-hidden={true} />,
@@ -86,8 +108,22 @@ const FEATURES = [
     title: 'Streak Defense & Spin Wheel',
     description:
       'Protect your hard-earned streaks with streak freezes and 7-day comeback missions. Open mystery boxes and spin the prize wheel for coin multipliers.',
-    pillars: 'Pillars: Loss Aversion • Variable Reinforcement'
+    pillars: ['Loss Aversion', 'Variable Reinforcement']
   }
+];
+
+const HERO_STATS = [
+  { value: '10 HK', label: 'Per 1,000 steps' },
+  { value: '30,000', label: 'Coins per voucher' },
+  { value: '180', label: 'Days per season' }
+];
+
+const RANK_BADGES = [
+  ImageRank1,
+  ImageRank2,
+  ImageRank3,
+  ImageRank4,
+  ImageRank5
 ];
 
 const STEPS = [
@@ -118,33 +154,26 @@ export default function Home() {
         <div className="container">
           <div className="hero-layout">
             <div className="hero-copy">
-              <div className="hero-release">
-                <span className="release-indicator" />
-                <span className="release-label">Seasonal rewards are live</span>
-                <span className="release-divider" aria-hidden={true}>
-                  ·
-                </span>
-                <span className="release-description">
-                  Sync Android and Apple Health activity
-                </span>
-              </div>
+              <Badge variant="outline" className="hero-badge">
+                <span className="badge-indicator" />
+                Season 1 rewards are live
+              </Badge>
               <h1 className="hero-title">
                 Turn Every Step Into{' '}
-                <span className="hero-title-highlight">
-                  Real Digital Assets
-                </span>
+                <span className="title-highlight">Real Digital Assets</span>
               </h1>
               <p className="hero-description">
-                Make movement rewarding. Compete in 6-month seasons, challenge
-                other walkers, sync your smartwatch, and work toward real
-                rewards for your activity.
+                The world&apos;s premier gamified walking economy. Compete in
+                6-month seasons, battle rivals in 1v1 step duels, sync your
+                smartwatch seamlessly, and redeem 30,000 coins for Amazon Gift
+                Vouchers (₹1,000 / $12).
               </p>
               <div className="hero-actions">
                 <Link
                   href={ROUTES.SIGN_UP.href}
                   className={cn(
                     buttonVariants({ variant: 'default', size: 'lg' }),
-                    'hero-primary-action'
+                    'hero-action'
                   )}
                 >
                   Start Earning Today
@@ -154,13 +183,21 @@ export default function Home() {
                   href={ROUTES.RANKINGS.href}
                   className={cn(
                     buttonVariants({ variant: 'outline', size: 'lg' }),
-                    'hero-secondary-action'
+                    'hero-action'
                   )}
                 >
                   <Trophy aria-hidden={true} />
                   Global Leaderboard
                 </Link>
               </div>
+              <dl className="hero-stats">
+                {HERO_STATS.map((stat) => (
+                  <div className="stat-item" key={stat.label}>
+                    <dt className="stat-label">{stat.label}</dt>
+                    <dd className="stat-value">{stat.value}</dd>
+                  </div>
+                ))}
+              </dl>
               <div className="hero-downloads">
                 <p className="downloads-label">Get started on mobile</p>
                 <ActionAppDownload className="home-app-downloads" />
@@ -168,49 +205,64 @@ export default function Home() {
             </div>
 
             <div className="hero-showcase">
-              <div className="hero-image-wrap">
-                <Image
-                  src={ImageAuth}
-                  alt="A HealthKoins avatar in a fitness arena"
-                  fill={true}
-                  priority={true}
-                  className="hero-image"
-                  sizes="(max-width: 1024px) 100vw, 50vw"
-                />
-                <div className="hero-image-overlay" />
-                <span className="hero-image-badge">
-                  <ShieldCheck className="hero-badge-icon" aria-hidden={true} />
-                  Verified activity
-                </span>
-              </div>
+              <Image
+                src={ImageRunner}
+                alt="A HealthKoins runner wearing a glowing smartwatch"
+                priority={true}
+                className="showcase-image"
+                sizes="(max-width: 1024px) 80vw, 40vw"
+              />
+              <span className="showcase-chip chip-streak">
+                <Flame className="chip-icon" aria-hidden={true} />
+                12-day streak
+              </span>
+              <span className="showcase-chip chip-verified">
+                <ShieldCheck className="chip-icon" aria-hidden={true} />
+                Verified activity
+              </span>
               <div className="season-card">
-                <div className="season-card-heading">
-                  <div>
-                    <p className="season-eyebrow">Your next milestone</p>
-                    <h2 className="season-title">180-Day Season</h2>
+                <div className="card-header">
+                  <div className="header-data">
+                    <Badge variant="secondary">Active season challenge</Badge>
+                    <h2 className="header-title">Season 1 · 180-Day Sprint</h2>
                   </div>
-                  <span className="season-reward">
-                    <Gift className="season-reward-icon" aria-hidden={true} />
-                    Amazon Voucher
-                  </span>
+                  <div className="header-coupon">
+                    <span className="coupon-logo">
+                      <Image
+                        src={LogoImageAmazon}
+                        alt="Amazon"
+                        className="coupon-image"
+                        sizes="96px"
+                      />
+                    </span>
+                    <span className="coupon-value">
+                      <Gift aria-hidden={true} />
+                      Worth $12
+                    </span>
+                  </div>
                 </div>
-                <div className="season-card-metrics">
-                  <div>
-                    <span className="metric-value">30,000</span>
-                    <span className="metric-label">Coins to target</span>
+                <div className="card-progress">
+                  <div className="progress-labels">
+                    <span>
+                      <strong>22,500</strong> / 30,000 coins
+                    </span>
+                    <span>Top 5% pace</span>
                   </div>
-                  <div>
-                    <span className="metric-value">₹1,000</span>
-                    <span className="metric-label">Voucher value</span>
-                  </div>
-                  <div>
-                    <span className="metric-value">100%</span>
-                    <span className="metric-label">Free to join</span>
-                  </div>
+                  <Progress
+                    value={75}
+                    aria-label="Season progress toward the voucher target"
+                  />
                 </div>
               </div>
             </div>
           </div>
+          <Image
+            src={ImageValleyManView}
+            alt=""
+            aria-hidden={true}
+            className="hero-landscape"
+            sizes="(max-width: 1280px) 100vw, 1280px"
+          />
         </div>
       </section>
 
@@ -224,7 +276,23 @@ export default function Home() {
               seasonal voucher progress.
             </p>
           </div>
-          <HomeEarningsCalculator />
+          <div className="calculator-stage">
+            <HomeEarningsCalculator />
+            <Image
+              src={ImageGrass1}
+              alt=""
+              aria-hidden={true}
+              className="stage-grass grass-left"
+              sizes="50vw"
+            />
+            <Image
+              src={ImageGrass2}
+              alt=""
+              aria-hidden={true}
+              className="stage-grass grass-right"
+              sizes="50vw"
+            />
+          </div>
         </div>
       </section>
 
@@ -241,9 +309,19 @@ export default function Home() {
           <ul className="feature-grid">
             {FEATURES.map((feature) => (
               <li className="feature-card" key={feature.title}>
-                <span className="feature-icon">{feature.icon}</span>
+                <div className="feature-header">
+                  <span className="feature-icon">{feature.icon}</span>
+                  <Badge variant="secondary">{feature.badge}</Badge>
+                </div>
                 <h3 className="feature-title">{feature.title}</h3>
                 <p className="feature-description">{feature.description}</p>
+                <ul className="feature-pillars">
+                  {feature.pillars.map((pillar) => (
+                    <li key={pillar}>
+                      <Badge variant="outline">{pillar}</Badge>
+                    </li>
+                  ))}
+                </ul>
               </li>
             ))}
           </ul>
@@ -252,64 +330,90 @@ export default function Home() {
 
       <section className="home-rankings-section">
         <div className="container">
-          <Link
-            href={ROUTES.RANKINGS.href}
-            className="rankings-card"
-            aria-label="View the global HealthKoins rankings"
-          >
+          <div className="rankings-card">
             <div className="rankings-copy">
               <span className="section-eyebrow">Live Meta-Rankings</span>
-              <h2 className="rankings-title">
-                The Global <br /> Elite 100 Arena
-              </h2>
+              <h2 className="rankings-title">The Global Elite 100 Arena</h2>
               <p className="rankings-description">
                 Compete against the most dedicated walkers worldwide. Verified
                 steps sync every minute, updating dynamic podium positions and
                 unlocking seasonal honors.
               </p>
-              <span className="rankings-action">
+              <ul className="rankings-tiers" aria-label="Rank badges">
+                {RANK_BADGES.map((badge, index) => (
+                  <li key={badge.src}>
+                    <Image
+                      src={badge}
+                      alt={`Rank badge tier ${index + 1}`}
+                      className="tier-image"
+                      sizes="64px"
+                    />
+                  </li>
+                ))}
+              </ul>
+              <Link
+                href={ROUTES.RANKINGS.href}
+                className={cn(
+                  buttonVariants({ variant: 'default', size: 'lg' }),
+                  'rankings-action'
+                )}
+              >
                 View Live Rankings
-                <ArrowRight
-                  className="rankings-action-icon"
-                  aria-hidden={true}
-                />
-              </span>
+                <ArrowRight aria-hidden={true} />
+              </Link>
             </div>
-            <div className="rankings-highlight" aria-hidden={true}>
-              <Trophy className="rankings-trophy-icon" />
-              <span>Global</span>
-              <span>Leaderboard</span>
+            <div className="rankings-visual">
+              <Image
+                src={ImageMountains}
+                alt="The HealthKoins castle at the summit of the arena"
+                className="rankings-image"
+                sizes="(max-width: 1024px) 80vw, 40vw"
+              />
             </div>
-          </Link>
+          </div>
         </div>
       </section>
 
       <section className="home-steps-section">
         <div className="container">
-          <div className="section-heading">
-            <span className="section-eyebrow">Getting started</span>
-            <h2 className="section-title">From Wanderer to Legend</h2>
-            <p className="section-description">
-              Three seamless steps to convert your physical effort into
-              verifiable digital assets.
-            </p>
+          <div className="steps-layout">
+            <div className="steps-copy">
+              <div className="section-heading align-start">
+                <span className="section-eyebrow">Getting started</span>
+                <h2 className="section-title">From Wanderer to Legend</h2>
+                <p className="section-description">
+                  Three seamless steps to convert your physical effort into
+                  verifiable digital assets.
+                </p>
+              </div>
+              <ol className="steps-list">
+                {STEPS.map((step) => (
+                  <li className="step-item" key={step.title}>
+                    <div className="step-header">
+                      <span className="step-icon">{step.icon}</span>
+                      <h3 className="step-title">{step.title}</h3>
+                    </div>
+                    <p className="step-description">{step.description}</p>
+                  </li>
+                ))}
+              </ol>
+            </div>
+            <div className="steps-visual">
+              <Image
+                src={ImageVault}
+                alt="A treasure chest overflowing with HealthKoins rewards"
+                className="steps-image"
+                sizes="(max-width: 1024px) 80vw, 40vw"
+              />
+            </div>
           </div>
-          <ol className="steps-grid">
-            {STEPS.map((step) => (
-              <li className="step-card" key={step.title}>
-                <span className="step-icon">{step.icon}</span>
-                <h3 className="step-title">{step.title}</h3>
-                <p className="step-description">{step.description}</p>
-              </li>
-            ))}
-          </ol>
         </div>
       </section>
 
       <section className="home-knowledge-section">
         <div className="container">
           <div className="knowledge-heading">
-            <div>
+            <div className="section-heading align-start">
               <span className="section-eyebrow">{ROUTES.BLOG.badge}</span>
               <h2 className="section-title">{ROUTES.BLOG.pageTitle}</h2>
               <p className="section-description">
@@ -335,7 +439,7 @@ export default function Home() {
                   href={`${ROUTES.BLOG.href}/${article.slug}`}
                   className="knowledge-card"
                 >
-                  <span className="knowledge-category">{article.category}</span>
+                  <Badge variant="secondary">{article.category}</Badge>
                   <h3 className="knowledge-title">{article.title}</h3>
                   <p className="knowledge-description">{article.description}</p>
                   <span className="knowledge-meta">
@@ -354,22 +458,29 @@ export default function Home() {
 
       <section className="home-faq-section">
         <div className="container">
-          <div className="section-heading">
-            <span className="section-eyebrow">{ROUTES.FAQ.badge}</span>
-            <h2 className="section-title">{ROUTES.FAQ.pageTitle}</h2>
+          <div className="faq-layout">
+            <div className="faq-copy">
+              <div className="section-heading align-start">
+                <span className="section-eyebrow">{ROUTES.FAQ.badge}</span>
+                <h2 className="section-title">{ROUTES.FAQ.pageTitle}</h2>
+                <p className="section-description">
+                  Quick answers about seasons, coins, wearables, and rewards.
+                </p>
+              </div>
+              <Link href={ROUTES.FAQ.href} className="home-faq-link">
+                See all frequently asked questions
+                <ArrowRight className="faq-link-icon" aria-hidden={true} />
+              </Link>
+            </div>
+            <Accordion className="home-faq-accordion">
+              {HOME_FAQS.map((faq) => (
+                <AccordionItem key={faq.question}>
+                  <AccordionTrigger>{faq.question}</AccordionTrigger>
+                  <AccordionContent>{renderText(faq.answer)}</AccordionContent>
+                </AccordionItem>
+              ))}
+            </Accordion>
           </div>
-          <Accordion multiple={true} className="home-faq-accordion">
-            {HOME_FAQS.map((faq) => (
-              <AccordionItem key={faq.question}>
-                <AccordionTrigger>{faq.question}</AccordionTrigger>
-                <AccordionContent>{renderText(faq.answer)}</AccordionContent>
-              </AccordionItem>
-            ))}
-          </Accordion>
-          <Link href={ROUTES.FAQ.href} className="home-faq-link">
-            See all frequently asked questions
-            <ArrowRight className="faq-link-icon" aria-hidden={true} />
-          </Link>
         </div>
       </section>
 
@@ -394,7 +505,7 @@ export default function Home() {
                 href={ROUTES.SIGN_UP.href}
                 className={cn(
                   buttonVariants({ variant: 'default', size: 'lg' }),
-                  'cta-primary-action'
+                  'cta-action'
                 )}
               >
                 Sign Up Free
@@ -404,13 +515,20 @@ export default function Home() {
                 href={ROUTES.RANKINGS.href}
                 className={cn(
                   buttonVariants({ variant: 'outline', size: 'lg' }),
-                  'cta-secondary-action'
+                  'cta-action'
                 )}
               >
                 Live Leaderboard
               </Link>
             </div>
             <ActionAppDownload className="home-cta-downloads" size={40} />
+            <Image
+              src={ImageValleyView}
+              alt=""
+              aria-hidden={true}
+              className="cta-landscape"
+              sizes="(max-width: 1280px) 100vw, 1280px"
+            />
           </div>
         </div>
       </section>

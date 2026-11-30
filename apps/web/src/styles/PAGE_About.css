@@ -1,0 +1,116 @@
+@reference "@healthkoins/design/globals.css";
+
+@layer {
+  #page-about.about-page {
+    @apply flex flex-col gap-12 sm:gap-16;
+
+    .about-section {
+      @apply flex flex-col;
+
+      .section-heading {
+        @apply mb-6 flex flex-col gap-3;
+
+        .section-title {
+          @apply font-serif font-700 text-balance;
+          @apply text-heading-4 sm:text-heading-3;
+        }
+
+        .section-description {
+          @apply text-body-2 text-pretty text-muted-foreground;
+        }
+      }
+    }
+
+    .story-section {
+      @apply grid items-center gap-8 lg:grid-cols-2 lg:gap-12;
+
+      .story-copy {
+        @apply flex flex-col gap-4 text-body-2 text-muted-foreground;
+
+        .section-title {
+          @apply mb-2 font-serif font-700 text-foreground;
+          @apply text-heading-4 sm:text-heading-3;
+        }
+      }
+
+      .story-image {
+        @apply pointer-events-none h-auto w-full -scale-x-100 select-none;
+      }
+    }
+
+    .card-grid {
+      @apply grid list-none gap-5 p-0;
+
+      &.grid-two {
+        @apply md:grid-cols-2;
+      }
+
+      &.grid-three {
+        @apply sm:grid-cols-2 lg:grid-cols-3;
+      }
+
+      .info-card {
+        @apply flex flex-col items-start p-6;
+        @apply rounded-4xl border border-border bg-card;
+        @apply transition-colors hover:border-primary;
+
+        .card-icon {
+          @apply mb-4 inline-flex size-12 items-center justify-center rounded-2xl;
+          @apply bg-primary/15 text-chart-2 dark:text-primary;
+
+          svg {
+            @apply size-6;
+          }
+        }
+
+        .card-title {
+          @apply font-serif text-heading-6 font-700;
+        }
+
+        .card-description {
+          @apply mt-3 text-body-3 text-muted-foreground;
+        }
+      }
+    }
+
+    .stats-grid {
+      @apply grid list-none grid-cols-2 gap-5 p-0 lg:grid-cols-4;
+
+      .stat-item {
+        @apply flex flex-col gap-1 p-6;
+        @apply rounded-4xl border border-border bg-card;
+
+        .stat-value {
+          @apply font-serif text-heading-3 font-700 text-chart-2;
+          @apply sm:text-heading-2 dark:text-primary;
+        }
+
+        .stat-label {
+          @apply text-body-3 text-muted-foreground;
+        }
+      }
+    }
+
+    .about-cta {
+      @apply flex flex-col items-start gap-6 p-6 sm:p-8;
+      @apply rounded-4xl border border-border bg-secondary dark:bg-secondary/60;
+      @apply md:flex-row md:items-center md:justify-between;
+
+      .cta-copy {
+        @apply flex flex-col gap-2;
+
+        .cta-title {
+          @apply font-serif text-heading-5 font-700 sm:text-heading-4;
+        }
+
+        .cta-description {
+          @apply text-body-2 text-muted-foreground;
+        }
+      }
+
+      .cta-actions {
+        @apply flex w-full shrink-0 flex-col gap-3 sm:w-auto sm:flex-row;
+      }
+    }
+  }
+}

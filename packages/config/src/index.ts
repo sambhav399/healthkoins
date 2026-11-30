@@ -1,3 +1,18 @@
+export type Type_Config = {
+  readonly email: string;
+  readonly domain: string;
+  readonly storeLinks: {
+    readonly googlePlay: {
+      readonly label: string;
+      readonly href: string;
+    };
+  };
+  readonly socialLinks: readonly {
+    readonly label: string;
+    readonly href: string;
+  }[];
+};
+
 export const Config = {
   email: 'healthkoins@gmail.com',
   domain: 'healthkoins.com',
@@ -15,4 +30,4 @@ export const Config = {
       href: 'https://www.linkedin.com/company/healthkoins'
     }
   ]
-} as const;
+} as const satisfies Type_Config;
