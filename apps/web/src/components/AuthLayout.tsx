@@ -14,6 +14,8 @@ import {
   ImageValleyView,
   ImageVault
 } from '@healthkoins/design/images';
+import BackgroundDotGrid from '@/components/BackgroundDotGrid';
+import TiltScene from '@/components/TiltScene';
 import '@/styles/AuthLayout.css';
 import { type TYPE_Route } from '../constants/ROUTES';
 
@@ -32,15 +34,17 @@ export default function AuthLayout({
 }) {
   return (
     <div id="layout-auth" className="layout-auth">
+      <BackgroundDotGrid />
       <div className="container">
         <div className="auth-data">
-          <div className="data-visual">
+          <TiltScene className="data-visual">
             <Image
               src={ImageMountains}
               alt=""
               aria-hidden={true}
               className="visual-castle"
               sizes="15vw"
+              data-tilt-depth="1"
             />
             <Image
               src={ImageValleyView}
@@ -48,6 +52,8 @@ export default function AuthLayout({
               aria-hidden={true}
               className="visual-landscape"
               sizes="50vw"
+              data-tilt-depth="3"
+              data-tilt-static={true}
             />
             <Image
               src={ImageRunner}
@@ -55,6 +61,7 @@ export default function AuthLayout({
               className="data-image"
               sizes="(max-width: 768px) 100vw, 40vw"
               priority={true}
+              data-tilt-depth="2"
             />
             <Image
               src={ImageGrass1}
@@ -62,6 +69,8 @@ export default function AuthLayout({
               aria-hidden={true}
               className="visual-grass grass-left"
               sizes="25vw"
+              data-tilt-depth="4"
+              data-tilt-static={true}
             />
             <Image
               src={ImageGrass2}
@@ -69,6 +78,8 @@ export default function AuthLayout({
               aria-hidden={true}
               className="visual-grass grass-right"
               sizes="25vw"
+              data-tilt-depth="4"
+              data-tilt-static={true}
             />
             <Image
               src={ImageVault}
@@ -76,6 +87,8 @@ export default function AuthLayout({
               aria-hidden={true}
               className="visual-vault"
               sizes="15vw"
+              data-tilt-depth="5"
+              data-tilt-static={true}
             />
             <span className="visual-chip chip-streak">
               <Flame aria-hidden={true} />
@@ -93,11 +106,12 @@ export default function AuthLayout({
                     alt={`Rank badge tier ${index + 1}`}
                     className="badge-image"
                     sizes="56px"
+                    data-tilt-depth="5"
                   />
                 </li>
               ))}
             </ul>
-          </div>
+          </TiltScene>
           <div className="data-body">
             <h1 className="body-title">{title}</h1>
             <p className="body-description">{description}</p>

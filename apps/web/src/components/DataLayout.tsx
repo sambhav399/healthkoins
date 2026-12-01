@@ -4,6 +4,7 @@ import { Badge } from '@healthkoins/design/components/badge';
 import { ImageValleyView } from '@healthkoins/design/images';
 import DataNavigation from '@/components/DataNavigation';
 import '@/styles/DataLayout.css';
+import BackgroundDotGrid from './BackgroundDotGrid';
 
 export default function DataLayout({
   title,
@@ -23,6 +24,7 @@ export default function DataLayout({
   return (
     <div id="layout-data" className="layout-data">
       <div className="data-header">
+        <BackgroundDotGrid />
         <div className="container">
           <div className="header-content">
             {label && <Badge>{label}</Badge>}

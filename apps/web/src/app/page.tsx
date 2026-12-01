@@ -39,7 +39,9 @@ import {
 } from '@healthkoins/design/images';
 import { cn } from '@healthkoins/design/lib/utils';
 import { ActionAppDownload } from '@/components/ActionAppDownload';
+import BackgroundDotGrid from '@/components/BackgroundDotGrid';
 import HomeEarningsCalculator from '@/components/HomeEarningsCalculator';
+import TiltScene from '@/components/TiltScene';
 import ROUTES from '@/constants/ROUTES';
 import { renderText } from '@/utils/renderText';
 import '@/styles/PAGE_Home.css';
@@ -151,6 +153,7 @@ export default function Home() {
   return (
     <div id="page-home" className="home-page">
       <section className="home-hero">
+        <BackgroundDotGrid />
         <div className="container">
           <div className="hero-layout">
             <div className="hero-copy">
@@ -204,13 +207,14 @@ export default function Home() {
               </div>
             </div>
 
-            <div className="hero-showcase">
+            <TiltScene className="hero-showcase">
               <Image
                 src={ImageRunner}
                 alt="A HealthKoins runner wearing a glowing smartwatch"
                 priority={true}
                 className="showcase-image"
                 sizes="(max-width: 1024px) 80vw, 40vw"
+                data-tilt-depth="1"
               />
               <span className="showcase-chip chip-streak">
                 <Flame className="chip-icon" aria-hidden={true} />
@@ -254,7 +258,7 @@ export default function Home() {
                   />
                 </div>
               </div>
-            </div>
+            </TiltScene>
           </div>
           <Image
             src={ImageValleyManView}
@@ -487,6 +491,7 @@ export default function Home() {
       <section className="home-cta-section">
         <div className="container">
           <div className="home-cta">
+            <BackgroundDotGrid />
             <span className="section-eyebrow">
               Your next season starts here
             </span>

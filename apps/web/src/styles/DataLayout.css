@@ -9,7 +9,7 @@
     @apply pb-12 sm:pb-16;
 
     .data-header {
-      @apply bg-secondary/50 pt-12 sm:pt-16 dark:bg-secondary/30;
+      @apply bg-secondary/50 pt-12 sm:pt-16 dark:bg-secondary/30 relative;
 
       .header-content {
         @apply flex flex-col items-start gap-4;

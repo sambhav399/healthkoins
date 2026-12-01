@@ -6,6 +6,7 @@ import NextThemeProvider from '@healthkoins/design/next-theme-provider';
 import '@/app/globals.css';
 import Footer from '../components/Footer';
 import Header from '../components/Header';
+import LenisProvider from '../components/LenisProvider';
 import ROUTES from '../constants/ROUTES';
 
 export const metadata: Metadata = {
@@ -44,19 +45,21 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
         </Script>
       </head>
       <body suppressHydrationWarning={true}>
-        <NextThemeProvider
-          attribute="class"
-          defaultTheme="dark"
-          enableSystem={false}
-          disableTransitionOnChange={true}
-        >
-          <Header />
-          <main id="main" className="main">
-            {children}
-          </main>
-          <Footer />
-          <ScrollToTop />
-        </NextThemeProvider>
+        <LenisProvider>
+          <NextThemeProvider
+            attribute="class"
+            defaultTheme="dark"
+            enableSystem={false}
+            disableTransitionOnChange={true}
+          >
+            <Header />
+            <main id="main" className="main">
+              {children}
+            </main>
+            <Footer />
+            <ScrollToTop />
+          </NextThemeProvider>
+        </LenisProvider>
       </body>
     </html>
   );

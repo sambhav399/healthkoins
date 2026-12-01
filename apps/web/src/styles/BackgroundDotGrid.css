@@ -1,0 +1,11 @@
+@reference "@healthkoins/design/globals.css";
+
+@layer {
+  #background-dot-grid.background-dot-grid {
+    @apply absolute inset-0 overflow-hidden pointer-events-none;
+
+    canvas {
+      @apply block size-full;
+    }
+  }
+}

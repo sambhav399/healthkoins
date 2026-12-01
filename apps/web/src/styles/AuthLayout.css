@@ -2,10 +2,11 @@
 
 @layer {
   #layout-auth.layout-auth {
-    @apply bg-secondary/50 py-12 sm:py-16 dark:bg-secondary/30;
+    @apply py-12 sm:py-0 relative;
+    @apply bg-secondary/50 dark:bg-secondary/30;
 
     .auth-data {
-      @apply grid items-center gap-8 md:grid-cols-2 lg:gap-12;
+      @apply grid items-center gap-8 md:grid-cols-2 lg:gap-12 relative;
 
       .data-visual {
         @apply relative isolate hidden md:block;
@@ -16,7 +17,7 @@
         }
 
         .visual-landscape {
-          @apply pointer-events-none absolute inset-x-0 bottom-0 z-[1];
+          @apply pointer-events-none absolute inset-x-0 bottom-0 z-1;
           @apply h-auto w-full select-none;
         }
 
@@ -25,7 +26,7 @@
         }
 
         .visual-grass {
-          @apply pointer-events-none absolute bottom-0 z-[2] h-auto w-2/5 select-none;
+          @apply pointer-events-none absolute bottom-0 z-2 h-auto w-2/5 select-none;
 
           &.grass-left {
             @apply left-0;
@@ -37,7 +38,7 @@
         }
 
         .visual-vault {
-          @apply pointer-events-none absolute right-2 bottom-4 z-[3] h-auto w-1/4;
+          @apply pointer-events-none absolute right-2 bottom-4 z-3 h-auto w-1/4;
           @apply select-none drop-shadow-xl;
         }
 
@@ -60,7 +61,7 @@
         }
 
         .visual-badges {
-          @apply absolute left-2 bottom-[14%] z-[3] flex list-none gap-1 p-0;
+          @apply absolute left-2 bottom-[14%] z-3 flex list-none gap-1 p-0;
 
           .badge-image {
             @apply size-12 object-contain drop-shadow-lg lg:size-14;
@@ -69,7 +70,7 @@
       }
 
       .data-body {
-        @apply w-full lg:w-2/3 mx-auto;
+        @apply w-full lg:w-4/5 mx-auto bg-card p-8;
 
         .body-title {
           @apply font-serif font-700 text-heading-4 sm:text-heading-3;

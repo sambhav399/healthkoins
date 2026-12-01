@@ -18,6 +18,7 @@ export { default as ImageAvatarLevel17 } from './avatars/level-17.png';
 export { default as ImageAvatarLevel18 } from './avatars/level-18.png';
 export { default as ImageAvatarLevel19 } from './avatars/level-19.png';
 export { default as ImageAvatarLevel20 } from './avatars/level-20.png';
+export { default as ImageBrandCoin } from './brand-coin.png';
 export { default as ImageDownloadAppStore } from './download-appstore.png';
 export { default as ImageDownloadPlayStore } from './download-playstore.png';
 export { default as ImageFavicon } from './favicon.png';

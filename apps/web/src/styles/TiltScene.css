@@ -1,0 +1,14 @@
+@reference "@healthkoins/design/globals.css";
+
+@layer {
+  .tilt-scene {
+    > .tilt-canvas {
+      @apply pointer-events-none absolute -left-[10%] -top-[10%];
+      @apply h-[120%] w-[120%];
+    }
+
+    &.tilt-ready img[data-tilt-depth] {
+      @apply invisible;
+    }
+  }
+}

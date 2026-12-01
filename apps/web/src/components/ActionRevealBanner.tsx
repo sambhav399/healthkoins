@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import { ImageValleyManView } from '@healthkoins/design/images';
 import { ActionAppDownload } from './ActionAppDownload';
+import BackgroundDotGrid from './BackgroundDotGrid';
 
 export default function ActionRevealBanner() {
   return (
@@ -9,6 +10,7 @@ export default function ActionRevealBanner() {
       className="action-reveal-banner"
       aria-labelledby="action-reveal-title"
     >
+      <BackgroundDotGrid />
       <div className="banner-content">
         <h2 id="action-reveal-title" className="banner-title">
           Turn Knowledge Into <span>Verified Digital Assets</span>
