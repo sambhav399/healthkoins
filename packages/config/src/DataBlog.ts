@@ -32,7 +32,7 @@ export type Type_DataBlog = {
   readonly data: readonly Type_BlogArticle[];
 };
 
-export const DataBlog = {
+export const DataBlog: Type_DataBlog = {
   lastUpdated: 'November 14, 2026',
   data: [
     {

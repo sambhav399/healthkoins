@@ -25,7 +25,7 @@ export async function generateMetadata({
   return {
     title: article.title,
     description: article.description,
-    keywords: article.keywords
+    keywords: [...article.keywords]
   };
 }
 
