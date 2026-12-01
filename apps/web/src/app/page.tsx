@@ -34,17 +34,17 @@ import {
   ImageRunner,
   ImageValleyManView,
   ImageValleyView,
-  ImageVault,
   LogoImageAmazon
 } from '@healthkoins/design/images';
 import { cn } from '@healthkoins/design/lib/utils';
-import { ActionAppDownload } from '@/components/ActionAppDownload';
-import BackgroundDotGrid from '@/components/BackgroundDotGrid';
-import HomeEarningsCalculator from '@/components/HomeEarningsCalculator';
-import TiltScene from '@/components/TiltScene';
+import HomeEarningsCalculator from '@/components/pages/home/HomeEarningsCalculator';
+import HomeLevelCarousel from '@/components/pages/home/HomeLevelCarousel';
+import { ActionAppDownload } from '@/components/shared/ActionAppDownload';
+import BackgroundDotGrid from '@/components/shared/BackgroundDotGrid';
+import TiltScene from '@/components/shared/TiltScene';
 import ROUTES from '@/constants/ROUTES';
 import { renderText } from '@/utils/renderText';
-import '@/styles/PAGE_Home.css';
+import '@/styles/pages/Home.css';
 
 export const metadata = {
   title: ROUTES.HOME.title,
@@ -126,27 +126,6 @@ const RANK_BADGES = [
   ImageRank3,
   ImageRank4,
   ImageRank5
-];
-
-const STEPS = [
-  {
-    icon: <Watch className="step-icon-symbol" aria-hidden={true} />,
-    title: 'Sync Your Wearable',
-    description:
-      'Connect Health Connect (Android) or Apple Health (iOS). Works effortlessly with smartwatches from Apple, Garmin, Zepp / Amazfit, Noise, and boAt.'
-  },
-  {
-    icon: <Activity className="step-icon-symbol" aria-hidden={true} />,
-    title: 'Walk, Duel & Quest',
-    description:
-      'Earn 10 coins per 1,000 steps and 1 coin per 10 active calories. Challenge rivals in 1v1 PvP battles and claim daily quest multipliers.'
-  },
-  {
-    icon: <Gift className="step-icon-symbol" aria-hidden={true} />,
-    title: 'Redeem Amazon Vouchers',
-    description:
-      'Accumulate 30,000 coins across your 6-month season to unlock ₹1,000 / $12 Amazon Gift Cards, or spin the prize wheel for instant gear perks.'
-  }
 ];
 
 export default function Home() {
@@ -378,39 +357,18 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="home-steps-section">
+      <section className="home-levels-section">
         <div className="container">
-          <div className="steps-layout">
-            <div className="steps-copy">
-              <div className="section-heading align-start">
-                <span className="section-eyebrow">Getting started</span>
-                <h2 className="section-title">From Wanderer to Legend</h2>
-                <p className="section-description">
-                  Three seamless steps to convert your physical effort into
-                  verifiable digital assets.
-                </p>
-              </div>
-              <ol className="steps-list">
-                {STEPS.map((step) => (
-                  <li className="step-item" key={step.title}>
-                    <div className="step-header">
-                      <span className="step-icon">{step.icon}</span>
-                      <h3 className="step-title">{step.title}</h3>
-                    </div>
-                    <p className="step-description">{step.description}</p>
-                  </li>
-                ))}
-              </ol>
-            </div>
-            <div className="steps-visual">
-              <Image
-                src={ImageVault}
-                alt="A treasure chest overflowing with HealthKoins rewards"
-                className="steps-image"
-                sizes="(max-width: 1024px) 80vw, 40vw"
-              />
-            </div>
+          <div className="section-heading">
+            <span className="section-eyebrow">Tiers of glory</span>
+            <h2 className="section-title">Twenty Levels, One Legend</h2>
+            <p className="section-description">
+              Every coin you earn evolves your avatar, from The Wanderer to The
+              Cosmic Deity. Spin the arena to see what each level takes and
+              unlocks.
+            </p>
           </div>
+          <HomeLevelCarousel />
         </div>
       </section>
 

@@ -15,7 +15,7 @@ import {
 import { Separator } from '@healthkoins/design/components/separator';
 import { Menu, X } from '@healthkoins/design/icons';
 import { cn } from '@healthkoins/design/lib/utils';
-import ROUTES from '../constants/ROUTES';
+import ROUTES from '@/constants/ROUTES';
 
 const DataNavigation = Object.freeze([
   ROUTES.RANKINGS,

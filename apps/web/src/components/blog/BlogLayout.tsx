@@ -8,11 +8,11 @@ import {
   AccordionTrigger
 } from '@healthkoins/design/components/accordion';
 import { ArrowLeft } from '@healthkoins/design/icons';
-import DataLayout from '@/components/DataLayout';
+import DataLayout from '@/components/data/DataLayout';
 import ROUTES from '@/constants/ROUTES';
 import { formatBlogDate } from '@/utils/blog';
 import { toSectionId } from '@/utils/toSectionId';
-import '@/styles/Blog.css';
+import '@/styles/blog/Blog.css';
 
 export default function BlogLayout({ article }: { article: Type_BlogArticle }) {
   const renderBlogContent = (content: string) => {

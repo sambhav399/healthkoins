@@ -4,8 +4,8 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Branding } from '@healthkoins/design/components/branding';
 import { cn } from '@healthkoins/design/lib/utils';
-import ROUTES from '../constants/ROUTES';
-import { ActionAppDownload } from './ActionAppDownload';
+import { ActionAppDownload } from '@/components/shared/ActionAppDownload';
+import ROUTES from '@/constants/ROUTES';
 
 const NAVIGATION = Object.freeze([
   ROUTES.HOME,

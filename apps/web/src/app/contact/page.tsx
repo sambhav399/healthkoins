@@ -13,10 +13,10 @@ import {
   Mail,
   ShieldCheck
 } from '@healthkoins/design/icons';
-import DataLayout from '@/components/DataLayout';
+import DataLayout from '@/components/data/DataLayout';
 import ROUTES from '@/constants/ROUTES';
 import { toSectionId } from '@/utils/toSectionId';
-import '@/styles/PAGE_Contact.css';
+import '@/styles/pages/Contact.css';
 
 const POPULAR_QUESTIONS = DataFAQ.data
   .flatMap((group) =>

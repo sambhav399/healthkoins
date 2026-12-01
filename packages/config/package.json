@@ -28,6 +28,10 @@
     "./DataTermsOfUse": {
       "types": "./dist/DataTermsOfUse.d.mts",
       "default": "./dist/DataTermsOfUse.mjs"
+    },
+    "./UserStages": {
+      "types": "./dist/UserStages.d.mts",
+      "default": "./dist/UserStages.mjs"
     }
   },
   "scripts": {

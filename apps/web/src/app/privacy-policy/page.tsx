@@ -3,10 +3,10 @@ import {
   type Type_PrivacyPolicyList,
   type Type_PrivacyPolicySection
 } from '@healthkoins/config/DataPrivacyPolicy';
+import DataLayout from '@/components/data/DataLayout';
 import ROUTES from '@/constants/ROUTES';
 import { renderText } from '@/utils/renderText';
 import { toSectionId } from '@/utils/toSectionId';
-import DataLayout from '../../components/DataLayout';
 
 export const metadata = {
   title: ROUTES.PRIVACY_POLICY.title,

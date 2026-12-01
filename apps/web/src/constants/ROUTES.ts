@@ -29,7 +29,7 @@ export default defineRoutes({
 
   ABOUT: {
     href: '/about',
-    title: 'About HealthKoins — Our Mission, Story & Team',
+    title: 'About',
     description:
       'Learn about HealthKoins, the fitness rewards platform that turns your daily steps and workouts into real rewards. Discover our mission, values, and how we built a healthier world.',
     label: 'About',
@@ -88,7 +88,7 @@ export default defineRoutes({
     description:
       'Discover top performers, track progress, and see how members are growing their healthy habits through HealthKoins.',
     label: 'Rankings',
-    badge: 'Live Meta-Rankings',
+    badge: 'Live Global Leaderboard',
     pageTitle: 'The Global Elite 100 Arena',
     pageDescription:
       'Compete against the most dedicated walkers worldwide. Verified steps sync every minute, updating dynamic podium positions and unlocking seasonal honors.'

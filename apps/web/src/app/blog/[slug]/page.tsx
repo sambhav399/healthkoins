@@ -1,7 +1,7 @@
 import { type Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { DataBlog } from '@healthkoins/config/DataBlog';
-import BlogLayout from '@/components/BlogLayout';
+import BlogLayout from '@/components/blog/BlogLayout';
 import { getBlogArticle } from '@/utils/blog';
 
 type BlogArticlePageProps = {

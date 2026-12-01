@@ -1,0 +1,134 @@
+@reference "@healthkoins/design/globals.css";
+
+@layer {
+  #home-level-carousel.home-level-carousel {
+    @apply grid grid-cols-1 items-stretch gap-6 lg:grid-cols-5;
+
+    .level-stage {
+      @apply relative isolate h-120 w-full min-w-0 overflow-hidden lg:col-span-3;
+      @apply sm:h-auto sm:aspect-4/3;
+      @apply rounded-4xl border border-border bg-primary-foreground;
+      @apply cursor-grab select-none;
+
+      &.is-dragging {
+        @apply cursor-grabbing;
+      }
+
+      .stage-canvas {
+        @apply absolute inset-0 size-full touch-pan-y opacity-0;
+        @apply transition-opacity duration-700;
+      }
+
+      .stage-fallback {
+        @apply absolute top-1/2 left-1/2 h-auto w-2/5 -translate-1/2;
+        @apply rounded-3xl shadow-2xl transition-opacity duration-500;
+      }
+
+      &.is-ready {
+        .stage-canvas {
+          @apply opacity-100;
+        }
+
+        .stage-fallback {
+          @apply opacity-0;
+        }
+      }
+
+      .stage-hint {
+        @apply pointer-events-none absolute bottom-4 left-1/2 z-10 -translate-x-1/2;
+        @apply inline-flex items-center gap-2 whitespace-nowrap rounded-full px-3 py-1.5;
+        @apply border border-primary/30 bg-primary-foreground/70 backdrop-blur;
+        @apply text-label-4 font-600 text-primary;
+
+        .hint-icon {
+          @apply size-4;
+        }
+      }
+    }
+
+    .level-panel {
+      @apply flex min-w-0 flex-col gap-5 p-6 sm:p-8 lg:col-span-2;
+      @apply rounded-4xl border border-border bg-card;
+
+      .panel-header {
+        @apply flex items-center gap-4;
+
+        .panel-avatar {
+          @apply size-16 shrink-0 rounded-2xl object-cover sm:size-20;
+          @apply border-2 border-primary shadow-lg;
+        }
+
+        .panel-heading {
+          @apply flex min-w-0 flex-col items-start gap-2;
+
+          .panel-title {
+            @apply font-serif font-700 text-balance;
+            @apply text-heading-5 sm:text-heading-4;
+          }
+        }
+      }
+
+      .panel-description {
+        @apply text-body-2 text-pretty text-muted-foreground;
+      }
+
+      .panel-stats {
+        @apply grid grid-cols-3 gap-3;
+
+        .stat-item {
+          @apply flex flex-col-reverse justify-end gap-1 rounded-2xl bg-muted/60 p-3 sm:p-4;
+
+          .stat-label {
+            @apply text-label-4 font-600 text-muted-foreground;
+          }
+
+          .stat-value {
+            @apply font-serif text-heading-6 font-700;
+
+            span {
+              @apply font-sans text-label-4 text-chart-2 dark:text-primary;
+            }
+          }
+        }
+      }
+
+      .panel-perk {
+        @apply flex items-start gap-3 rounded-2xl p-4;
+        @apply border border-primary/40 bg-primary/15;
+        @apply text-body-3 font-600;
+
+        .perk-icon {
+          @apply mt-0.5 size-5 shrink-0 text-chart-2 dark:text-primary;
+        }
+
+        &.is-empty {
+          @apply border-border bg-transparent font-400 text-muted-foreground;
+
+          .perk-icon {
+            @apply text-muted-foreground;
+          }
+        }
+      }
+
+      .panel-journey {
+        @apply mt-auto flex flex-col gap-2;
+
+        .journey-labels {
+          @apply flex justify-between gap-2 text-body-4 text-muted-foreground;
+
+          strong {
+            @apply font-700 text-foreground;
+          }
+        }
+      }
+
+      .panel-controls {
+        @apply flex items-center justify-between gap-3;
+
+        .controls-count {
+          @apply text-label-3 font-700 text-muted-foreground;
+        }
+      }
+    }
+  }
+}

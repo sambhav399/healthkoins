@@ -9,11 +9,11 @@ import {
 } from '@healthkoins/design/components/accordion';
 import { buttonVariants } from '@healthkoins/design/components/button';
 import { cn } from '@healthkoins/design/lib/utils';
+import DataLayout from '@/components/data/DataLayout';
 import ROUTES from '@/constants/ROUTES';
 import { renderText } from '@/utils/renderText';
 import { toSectionId } from '@/utils/toSectionId';
-import '@/styles/FAQ.css';
-import DataLayout from '../../components/DataLayout';
+import '@/styles/pages/FAQ.css';
 
 export const metadata = {
   title: ROUTES.FAQ.title,

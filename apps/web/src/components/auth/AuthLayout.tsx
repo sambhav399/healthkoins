@@ -14,10 +14,10 @@ import {
   ImageValleyView,
   ImageVault
 } from '@healthkoins/design/images';
-import BackgroundDotGrid from '@/components/BackgroundDotGrid';
-import TiltScene from '@/components/TiltScene';
-import '@/styles/AuthLayout.css';
-import { type TYPE_Route } from '../constants/ROUTES';
+import BackgroundDotGrid from '@/components/shared/BackgroundDotGrid';
+import TiltScene from '@/components/shared/TiltScene';
+import { type TYPE_Route } from '@/constants/ROUTES';
+import '@/styles/auth/AuthLayout.css';
 
 export default function AuthLayout({
   title,

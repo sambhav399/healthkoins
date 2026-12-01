@@ -1,0 +1,307 @@
+@reference "@healthkoins/design/globals.css";
+
+@layer {
+  #rankings-table.rankings-table {
+    @apply mb-8 flex flex-col gap-6;
+
+    .table-hero {
+      @apply relative isolate overflow-hidden rounded-2xl border border-border;
+      @apply bg-secondary/50 dark:bg-secondary/30;
+      @apply flex min-h-44 flex-col justify-between gap-6 p-6 sm:min-h-52 sm:p-8;
+
+      .hero-grass {
+        @apply pointer-events-none absolute bottom-0 -z-10 h-auto w-1/2;
+        @apply select-none opacity-80;
+
+        &.grass-left {
+          @apply left-0;
+        }
+
+        &.grass-right {
+          @apply right-0;
+        }
+      }
+
+      .hero-mountains {
+        @apply pointer-events-none absolute right-4 top-4 -z-10 hidden h-auto w-1/5;
+        @apply select-none drop-shadow-xl sm:block;
+      }
+
+      .hero-content {
+        @apply flex flex-col gap-2;
+
+        .hero-title {
+          @apply font-serif font-700 leading-tight text-balance;
+          @apply text-heading-4 sm:text-heading-3;
+        }
+
+        .hero-description {
+          @apply text-body-3 text-muted-foreground sm:text-body-2;
+        }
+      }
+
+      .hero-badges {
+        @apply flex list-none gap-2 p-0;
+
+        .badge-image {
+          @apply size-12 object-contain drop-shadow-lg sm:size-16;
+        }
+      }
+    }
+
+    .table-card {
+      @apply overflow-hidden rounded-2xl border border-border bg-card shadow-sm;
+
+      .table-toolbar {
+        @apply flex flex-col gap-3 border-b border-border p-3 sm:p-4;
+        @apply bg-muted/40 dark:bg-muted/20;
+        @apply md:flex-row md:items-center md:justify-between;
+
+        .toolbar-field {
+          @apply w-full md:max-w-sm;
+
+          .toolbar-search {
+            @apply bg-background;
+          }
+        }
+
+        .toolbar-actions {
+          @apply flex shrink-0 flex-wrap items-center gap-2;
+
+          .toolbar-group {
+            @apply inline-flex h-9 cursor-pointer items-center gap-2 px-3;
+            @apply rounded-full border border-border bg-background;
+          }
+
+          .toolbar-filter {
+            @apply h-9 rounded-full bg-background lg:hidden;
+          }
+        }
+      }
+    }
+
+    .table-data {
+      @apply max-lg:block;
+
+      thead {
+        @apply max-lg:hidden;
+
+        tr {
+          @apply bg-muted/30 hover:bg-muted/30;
+        }
+      }
+
+      tbody {
+        @apply max-lg:block;
+      }
+
+      th {
+        @apply h-11 px-3 text-label-3 font-600 text-muted-foreground;
+
+        .sort-button {
+          @apply -mx-3 text-label-3 font-600 text-muted-foreground;
+          @apply hover:text-foreground;
+        }
+
+        &[aria-sort] .sort-button {
+          @apply text-foreground;
+        }
+      }
+
+      td {
+        @apply h-16 px-3;
+      }
+
+      .cell-rank {
+        @apply w-20;
+      }
+
+      .cell-totalCoins {
+        @apply text-right;
+      }
+
+      .row-player {
+        @apply max-lg:grid max-lg:grid-cols-[2.75rem_minmax(0,1fr)_auto];
+        @apply max-lg:items-center max-lg:gap-x-3 max-lg:gap-y-2 max-lg:p-3;
+
+        td {
+          @apply max-lg:block max-lg:h-auto max-lg:p-0;
+        }
+
+        .cell-rank {
+          @apply max-lg:col-start-1 max-lg:row-span-3 max-lg:row-start-1 max-lg:self-start;
+        }
+
+        .cell-name {
+          @apply max-lg:col-start-2 max-lg:row-start-1;
+        }
+
+        .cell-totalCoins {
+          @apply max-lg:col-start-3 max-lg:row-start-1;
+        }
+
+        .cell-level {
+          @apply max-lg:col-span-2 max-lg:col-start-2 max-lg:row-start-2;
+        }
+
+        .cell-streak {
+          @apply max-lg:col-start-2 max-lg:row-start-3;
+        }
+
+        .cell-trend {
+          @apply max-lg:col-start-3 max-lg:row-start-3 max-lg:justify-self-end;
+        }
+
+        &.top {
+          @apply bg-primary/10 hover:bg-primary/15;
+        }
+      }
+
+      .row-group {
+        @apply bg-secondary/40 dark:bg-secondary/20 max-lg:block;
+
+        td {
+          @apply px-2 py-2 max-lg:block max-lg:h-auto;
+        }
+
+        .group-toggle {
+          @apply h-auto w-full justify-start gap-3 rounded-xl px-2 py-1 text-left;
+        }
+
+        .group-count {
+          @apply ml-auto;
+        }
+      }
+
+      .cell-empty {
+        @apply h-32 text-center text-body-3 text-muted-foreground max-lg:block;
+      }
+
+      .rank-cell {
+        @apply relative inline-flex size-10 items-center justify-center;
+
+        .rank-image {
+          @apply size-10 object-contain drop-shadow-md;
+        }
+
+        .rank-value {
+          @apply inline-flex size-9 items-center justify-center rounded-full;
+          @apply bg-muted text-label-3 font-700 text-foreground tabular-nums;
+
+          &.top {
+            @apply absolute -right-1 -bottom-1 size-5 ring-2 ring-card;
+            @apply bg-primary text-label-4 text-primary-foreground;
+          }
+        }
+      }
+
+      .streak-value {
+        @apply inline-flex items-center gap-1 font-600 tabular-nums;
+
+        .streak-icon {
+          @apply size-4 fill-destructive text-destructive;
+        }
+      }
+
+      .level-stage {
+        @apply flex min-w-0 items-center gap-3;
+
+        .stage-avatar {
+          @apply size-10 shrink-0 rounded-xl bg-muted object-cover ring-2 ring-border;
+        }
+
+        .stage-text {
+          @apply flex min-w-0 flex-col;
+
+          .stage-name {
+            @apply truncate text-label-3 font-600 text-foreground;
+          }
+
+          .stage-level {
+            @apply text-label-4 font-400 text-muted-foreground tabular-nums;
+          }
+        }
+      }
+
+      .player {
+        @apply flex min-w-0 items-center gap-3;
+
+        .player-avatar {
+          @apply size-9 shrink-0 rounded-full object-cover ring-2 ring-border;
+
+          &.fallback {
+            @apply inline-flex items-center justify-center bg-muted text-muted-foreground;
+
+            .fallback-icon {
+              @apply size-4;
+            }
+          }
+        }
+
+        .player-name {
+          @apply max-w-48 truncate font-600 text-foreground;
+          @apply max-lg:max-w-none max-lg:whitespace-normal max-lg:break-words;
+        }
+      }
+
+      .coins-value {
+        @apply inline-flex items-center gap-1.5 font-700 text-foreground tabular-nums;
+
+        .coins-icon {
+          @apply size-5 object-contain;
+        }
+      }
+
+      .trend-badge {
+        @apply bg-transparent text-foreground;
+
+        &.rising {
+          @apply border-primary/60;
+
+          & > svg {
+            @apply text-primary;
+          }
+        }
+
+        &.steady {
+          @apply border-muted-foreground/40;
+
+          & > svg {
+            @apply text-muted-foreground;
+          }
+        }
+
+        &.declining {
+          @apply border-destructive/60;
+
+          & > svg {
+            @apply text-destructive;
+          }
+        }
+      }
+    }
+  }
+
+  #rankings-sort.rankings-sort {
+    .sort-header {
+      @apply pb-2;
+
+      .sort-title {
+        @apply text-heading-6 font-700;
+      }
+    }
+
+    .sort-options {
+      @apply flex flex-col gap-1 p-4;
+
+      .sort-option {
+        @apply h-11 w-full justify-between rounded-xl px-4 text-body-2;
+        @apply border border-border aria-pressed:border-primary;
+      }
+    }
+
+    .sort-footer {
+      @apply grid grid-cols-2 gap-2 pb-6;
+    }
+  }
+}

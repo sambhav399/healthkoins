@@ -15,9 +15,9 @@ import {
   Users
 } from '@healthkoins/design/icons';
 import { ImageValleyMan } from '@healthkoins/design/images';
-import DataLayout from '@/components/DataLayout';
+import DataLayout from '@/components/data/DataLayout';
 import ROUTES from '@/constants/ROUTES';
-import '@/styles/PAGE_About.css';
+import '@/styles/pages/About.css';
 
 const MISSION_PILLARS = [
   {

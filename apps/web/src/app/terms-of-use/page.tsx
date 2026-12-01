@@ -3,10 +3,10 @@ import {
   type Type_TermsList,
   type Type_TermsSection
 } from '@healthkoins/config/DataTermsOfUse';
+import DataLayout from '@/components/data/DataLayout';
 import ROUTES from '@/constants/ROUTES';
 import { renderText } from '@/utils/renderText';
 import { toSectionId } from '@/utils/toSectionId';
-import DataLayout from '../../components/DataLayout';
 
 export const metadata = {
   title: ROUTES.TERMS_OF_USE.title,

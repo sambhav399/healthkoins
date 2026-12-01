@@ -1,5 +1,5 @@
+import AuthSignUp from '@/components/auth/AuthSignUp';
 import ROUTES from '@/constants/ROUTES';
-import AuthSignUp from '../../components/AuthSignUp';
 
 export const metadata = {
   title: ROUTES.SIGN_UP.title,

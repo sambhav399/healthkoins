@@ -103,7 +103,7 @@
         @apply relative isolate mx-auto w-full sm:w-4/5 lg:w-full;
 
         .showcase-image {
-          @apply relative mx-auto w-3/4 sm:w-3/5 md:w-4/5 drop-shadow-2xl;
+          @apply relative mx-auto w-3/4 sm:w-3/5 drop-shadow-2xl;
         }
 
         .showcase-chip {
@@ -299,6 +299,7 @@
     }
 
     .home-features-section,
+    .home-levels-section,
     .home-knowledge-section {
       @apply py-12 sm:py-16;
     }
@@ -376,52 +377,6 @@
           .rankings-image {
             @apply h-auto w-4/5 drop-shadow-2xl sm:w-3/5 lg:w-3/4 xl:w-2/3;
           }
-        }
-      }
-    }
-
-    .home-steps-section {
-      @apply py-12 sm:py-16;
-
-      .steps-layout {
-        @apply grid items-center gap-8 lg:grid-cols-2 lg:gap-12;
-      }
-
-      .steps-list {
-        @apply flex list-none flex-col gap-4 p-0;
-
-        .step-item {
-          @apply rounded-3xl border border-border bg-card p-5 sm:p-6;
-          @apply transition-colors duration-300 hover:border-primary;
-
-          .step-header {
-            @apply flex items-center gap-3;
-
-            .step-icon {
-              @apply inline-flex size-10 shrink-0 items-center justify-center;
-              @apply rounded-xl bg-primary/15 text-chart-2 dark:text-primary;
-
-              .step-icon-symbol {
-                @apply size-5;
-              }
-            }
-
-            .step-title {
-              @apply text-heading-6 font-700;
-            }
-          }
-
-          .step-description {
-            @apply mt-3 text-body-3 text-muted-foreground;
-          }
-        }
-      }
-
-      .steps-visual {
-        @apply flex justify-center lg:order-first;
-
-        .steps-image {
-          @apply h-auto w-4/5 drop-shadow-2xl sm:w-3/5 lg:w-full;
         }
       }
     }

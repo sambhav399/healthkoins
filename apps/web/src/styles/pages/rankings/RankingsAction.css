@@ -1,0 +1,54 @@
+@reference "@healthkoins/design/globals.css";
+
+@layer {
+  #rankings-action.rankings-action {
+    @apply relative isolate grid items-center gap-8 overflow-hidden;
+    @apply rounded-2xl border border-border bg-secondary/50 dark:bg-secondary/30;
+    @apply p-6 sm:p-10 lg:grid-cols-2 lg:gap-12;
+
+    .action-content {
+      @apply flex flex-col items-start gap-4;
+
+      .action-badge {
+        @apply h-7 rounded-full bg-background px-3 text-label-3;
+      }
+
+      .action-title {
+        @apply font-serif font-700 leading-tight text-balance;
+        @apply text-heading-4 sm:text-heading-3;
+
+        span {
+          @apply text-chart-2 dark:text-primary;
+        }
+      }
+
+      .action-description {
+        @apply text-body-2 text-pretty text-muted-foreground sm:text-body-1;
+      }
+
+      .action-buttons {
+        @apply mt-2 flex w-full flex-col gap-3 sm:w-auto sm:flex-row;
+      }
+    }
+
+    .action-visual {
+      @apply relative flex flex-col items-center;
+
+      .visual-badges {
+        @apply z-1 -mb-6 flex list-none items-end gap-2 p-0;
+
+        .badge-image {
+          @apply size-12 object-contain drop-shadow-lg sm:size-16;
+        }
+
+        li:nth-child(2) .badge-image {
+          @apply size-16 sm:size-20;
+        }
+      }
+
+      .visual-vault {
+        @apply pointer-events-none h-auto w-4/5 select-none drop-shadow-2xl;
+      }
+    }
+  }
+}

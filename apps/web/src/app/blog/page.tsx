@@ -5,11 +5,11 @@ import { DataBlog } from '@healthkoins/config/DataBlog';
 import { buttonVariants } from '@healthkoins/design/components/button';
 import { Spinner } from '@healthkoins/design/components/spinner';
 import { cn } from '@healthkoins/design/lib/utils';
-import ActionRevealBanner from '@/components/ActionRevealBanner';
-import BlogArticleList from '@/components/BlogArticleList';
-import DataLayout from '@/components/DataLayout';
+import BlogArticleList from '@/components/blog/BlogArticleList';
+import DataLayout from '@/components/data/DataLayout';
+import ActionRevealBanner from '@/components/shared/ActionRevealBanner';
 import ROUTES from '@/constants/ROUTES';
-import '@/styles/Blog.css';
+import '@/styles/blog/Blog.css';
 
 export const metadata: Metadata = {
   title: ROUTES.BLOG.title,

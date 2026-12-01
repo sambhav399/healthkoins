@@ -10,7 +10,8 @@ export default defineConfig(({ watch }) => {
       DataTermsOfUse: 'src/DataTermsOfUse.ts',
       DataPrivacyPolicy: 'src/DataPrivacyPolicy.ts',
       DataFAQ: 'src/DataFAQ.ts',
-      DataBlog: 'src/DataBlog.ts'
+      DataBlog: 'src/DataBlog.ts',
+      UserStages: 'src/UserStages.ts'
     },
     outDir: 'dist',
     format: ['esm'],

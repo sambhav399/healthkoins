@@ -1,4 +1,6 @@
-import DataLayout from '@/components/DataLayout';
+import DataLayout from '@/components/data/DataLayout';
+import RankingsAction from '@/components/pages/rankings/RankingsAction';
+import RankingsTable from '@/components/pages/rankings/RankingsTable';
 import ROUTES from '@/constants/ROUTES';
 
 export const metadata = {
@@ -12,6 +14,9 @@ export default function Rankings() {
       title={ROUTES.RANKINGS.pageTitle}
       description={ROUTES.RANKINGS.pageDescription}
       label={ROUTES.RANKINGS.badge}
-    />
+    >
+      <RankingsTable />
+      <RankingsAction />
+    </DataLayout>
   );
 }

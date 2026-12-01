@@ -2,9 +2,9 @@ import { type ReactNode } from 'react';
 import Image from 'next/image';
 import { Badge } from '@healthkoins/design/components/badge';
 import { ImageValleyView } from '@healthkoins/design/images';
-import DataNavigation from '@/components/DataNavigation';
-import '@/styles/DataLayout.css';
-import BackgroundDotGrid from './BackgroundDotGrid';
+import DataNavigation from '@/components/data/DataNavigation';
+import BackgroundDotGrid from '@/components/shared/BackgroundDotGrid';
+import '@/styles/data/DataLayout.css';
 
 export default function DataLayout({
   title,

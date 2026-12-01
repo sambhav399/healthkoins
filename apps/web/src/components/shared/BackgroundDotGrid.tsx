@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from 'react';
 import * as THREE from 'three';
-import '@/styles/BackgroundDotGrid.css';
+import '@/styles/shared/BackgroundDotGrid.css';
 
 type BackgroundDotGridProps = {
   spacing?: number;

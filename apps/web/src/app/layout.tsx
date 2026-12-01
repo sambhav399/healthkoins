@@ -4,9 +4,9 @@ import ScrollToTop from '@healthkoins/design/components/scrolltotop';
 import { ImageFavicon } from '@healthkoins/design/images';
 import NextThemeProvider from '@healthkoins/design/next-theme-provider';
 import '@/app/globals.css';
-import Footer from '../components/Footer';
-import Header from '../components/Header';
-import LenisProvider from '../components/LenisProvider';
+import Footer from '@/components/layout/Footer';
+import Header from '@/components/layout/Header';
+import LenisProvider from '@/components/providers/LenisProvider';
 import ROUTES from '../constants/ROUTES';
 
 export const metadata: Metadata = {

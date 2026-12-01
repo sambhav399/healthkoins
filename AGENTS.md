@@ -129,11 +129,24 @@ src/
   app/                 App Router routes (one folder per route with page.tsx)
     layout.tsx         Root layout: theme init script, NextThemeProvider, Header, <main>, Footer
     globals.css        Imports "@healthkoins/design/globals.css" + app-level @layer styles
-  components/          App components (PascalCase; feature-first names group related files, e.g. BlogLayout.tsx)
+  components/          App components, grouped by folder (PascalCase files)
+    layout/            App shell used on every page (Header, Footer)
+    providers/         Client/context providers (LenisProvider)
+    shared/            Reused across features, no feature knowledge (TiltScene, BackgroundDotGrid, Action*)
+    <feature>/         One folder per feature shared by several routes: auth/, blog/, data/
+    pages/<route>/     Components used by a single route only: pages/home/, pages/rankings/
   constants/ROUTES.ts  Single source of truth for routes + SEO metadata
-  styles/              Per-feature CSS (PascalCase: DataLayout.css, AuthLayout.css)
+  styles/              CSS mirroring the component path (styles/auth/AuthLayout.css <-> components/auth/AuthLayout.tsx)
+    pages/             Route-only styles imported by app/<route>/page.tsx (About.css, Home.css)
   utils/renderText.tsx Replaces {email}/{contact} placeholders in config content with links
 ```
+
+Component placement rules:
+
+- Put a component in its feature folder; files that change together live together. A component used by only one route goes in `components/pages/<route>/` (e.g. `components/pages/rankings/RankingsTable.tsx`), and its CSS in `styles/pages/<route>/`.
+- Features do not import from other feature folders, except `data/DataLayout` which is the shared content-page layout. Move anything reused by multiple features into `components/shared/` (or `packages/design` if it is generic UI).
+- Keep `app/<route>/page.tsx` thin: metadata + composing feature components.
+- Import with the `@/` alias (`@/components/auth/AuthLayout`), not `../` relative paths.
 
 The admin app uses the same layout pattern but without Header/Footer and with `defaultTheme="system"`.
 
@@ -147,7 +160,7 @@ Page template:
 
 ```tsx
 import ROUTES from '@/constants/ROUTES';
-import DataLayout from '@/components/DataLayout';
+import DataLayout from '@/components/data/DataLayout';
 
 export const metadata = {
   title: ROUTES.FAQ.title,
@@ -182,7 +195,7 @@ Apps do **not** put Tailwind utility classes in `className`. JSX only uses seman
 Where styles go:
 
 - **Global/shell components** (`Header`, `Footer`, `main`): `src/app/globals.css`, which starts with `@import "@healthkoins/design/globals.css";`.
-- **Feature/page/component styles**: one PascalCase file per feature in `src/styles/` (e.g. `DataLayout.css`, `AuthLayout.css`), imported straight from the component or page that uses it (`import '@/styles/DataLayout.css';`).
+- **Feature/page/component styles**: one PascalCase file per component in `src/styles/`, at the same relative path as its component (`components/data/DataLayout.tsx` -> `styles/data/DataLayout.css`), imported straight from that component (`import '@/styles/data/DataLayout.css';`). Route-only styles go in `src/styles/pages/<Page>.css` and are imported from the page.
 - Feature CSS files start with `@reference "@healthkoins/design/globals.css";` (never `@import`, which would duplicate the whole stylesheet) so `@apply` can resolve tokens and utilities.
 
 How the CSS is written:
@@ -203,8 +216,8 @@ Dynamic classes: toggle **semantic** classes with `cn()` from `@healthkoins/desi
 Example:
 
 ```tsx
-// src/components/DataLayout.tsx
-import '@/styles/DataLayout.css';
+// src/components/data/DataLayout.tsx
+import '@/styles/data/DataLayout.css';
 
 <div id="layout-data" className="layout-data">
   <div className="data-header">
@@ -214,7 +227,7 @@ import '@/styles/DataLayout.css';
 ```
 
 ```css
-/* src/styles/DataLayout.css */
+/* src/styles/data/DataLayout.css */
 @reference "@healthkoins/design/globals.css";
 
 @layer {
@@ -237,15 +250,15 @@ This rule is for the apps. Components in `packages/design` (shadcn) keep their T
 
 Source-only package; exports map points directly at `.ts/.tsx` files.
 
-| Import                                  | Contents                                                                                                              |
-| --------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
-| `@healthkoins/design`                   | `NextThemeProvider`, `NextThemeToggle`                                                                                |
-| `@healthkoins/design/components/<name>` | UI components (`accordion`, `badge`, `button`, `field`, `input`, `label`, `separator`, `slider`, `switch`, `tooltip`) |
-| `@healthkoins/design/hooks/<name>`      | Hooks (e.g. `use-mobile` -> `useIsMobile`)                                                                            |
-| `@healthkoins/design/lib/utils`         | `cn()` (extended for custom font-size/weight groups)                                                                  |
-| `@healthkoins/design/icons`             | Re-export of all `lucide-react` icons                                                                                 |
-| `@healthkoins/design/images`            | Logo/image assets (e.g. `LogoImgGoogle`)                                                                              |
-| `@healthkoins/design/globals.css`       | Tailwind v4 entry, fonts, theme tokens (light `:root` / `.dark`)                                                      |
+| Import                                  | Contents                                                                                                                       |
+| --------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| `@healthkoins/design`                   | `NextThemeProvider`, `NextThemeToggle`                                                                                         |
+| `@healthkoins/design/components/<name>` | UI components (`accordion`, `badge`, `button`, `field`, `input`, `label`, `separator`, `slider`, `switch`, `table`, `tooltip`) |
+| `@healthkoins/design/hooks/<name>`      | Hooks (e.g. `use-mobile` -> `useIsMobile`)                                                                                     |
+| `@healthkoins/design/lib/utils`         | `cn()` (extended for custom font-size/weight groups)                                                                           |
+| `@healthkoins/design/icons`             | Re-export of all `lucide-react` icons                                                                                          |
+| `@healthkoins/design/images`            | Logo/image assets (e.g. `LogoImgGoogle`)                                                                                       |
+| `@healthkoins/design/globals.css`       | Tailwind v4 entry, fonts, theme tokens (light `:root` / `.dark`)                                                               |
 
 Conventions:
 
@@ -261,13 +274,14 @@ Conventions:
 
 ESM-only, built with tsdown ([packages/config/tsdown.config.ts](packages/config/tsdown.config.ts)) to `dist/` (target `node24`, `.d.mts` types).
 
-| Source                     | Export                                                                                                                                          |
-| -------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
-| `src/index.ts`             | `@healthkoins/config` -> `Config` (`{ email, domain }`) - app-agnostic shared values                                                            |
-| `src/nextConfig.ts`        | `@healthkoins/config/nextConfig` -> `nextConfig(overrides?)`                                                                                    |
-| `src/DataFAQ.ts`           | `@healthkoins/config/DataFAQ` -> `DataFAQ`, `Type_DataFAQ`, `Type_FAQ`                                                                          |
-| `src/DataTermsOfUse.ts`    | `@healthkoins/config/DataTermsOfUse` -> `DataTermsOfUse`, `Type_DataTermsOfUse`, `Type_TermsSection`, `Type_TermsList`                          |
-| `src/DataPrivacyPolicy.ts` | `@healthkoins/config/DataPrivacyPolicy` -> `DataPrivacyPolicy`, `Type_DataPrivacyPolicy`, `Type_PrivacyPolicySection`, `Type_PrivacyPolicyList` |
+| Source                     | Export                                                                                                                                              |
+| -------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `src/index.ts`             | `@healthkoins/config` -> `Config` (`{ email, domain }`) - app-agnostic shared values                                                                |
+| `src/nextConfig.ts`        | `@healthkoins/config/nextConfig` -> `nextConfig(overrides?)`                                                                                        |
+| `src/DataFAQ.ts`           | `@healthkoins/config/DataFAQ` -> `DataFAQ`, `Type_DataFAQ`, `Type_FAQ`                                                                              |
+| `src/DataTermsOfUse.ts`    | `@healthkoins/config/DataTermsOfUse` -> `DataTermsOfUse`, `Type_DataTermsOfUse`, `Type_TermsSection`, `Type_TermsList`                              |
+| `src/DataPrivacyPolicy.ts` | `@healthkoins/config/DataPrivacyPolicy` -> `DataPrivacyPolicy`, `Type_DataPrivacyPolicy`, `Type_PrivacyPolicySection`, `Type_PrivacyPolicyList`     |
+| `src/UserStages.ts`        | `@healthkoins/config/UserStages` -> `UserStages`, `Type_UserStage` (level names; avatars are `ImageAvatarLevel<N>` in `@healthkoins/design/images`) |
 
 To expose a new module: add it to `entry` in `tsdown.config.ts` **and** to `exports` in `package.json` (`types` -> `./dist/<name>.d.mts`, `default` -> `./dist/<name>.mjs`), then rebuild.
 
@@ -301,8 +315,8 @@ In the web app, render content strings with `renderText()` from [apps/web/src/ut
 0. Do only what was asked - e.g. a functionality request means no CSS/styling changes (see "Scope of Changes").
 1. Respect Biome formatting (single quotes, no trailing commas, `prop={true}`); run `pnpm biome` after edits.
 2. Keep TypeScript strict-clean; no `any` unless unavoidable.
-3. Reuse design system components/tokens before writing new UI; put shared UI in `packages/design`, app-specific UI in `apps/<app>/src/components`.
-4. In apps, never write Tailwind utilities in `className`; use semantic class names and style them with `@apply` in `globals.css` or `src/styles/<Feature>.css`.
+3. Reuse design system components/tokens before writing new UI; put shared UI in `packages/design`, app-specific UI in `apps/<app>/src/components/<feature>` (or `shared/` when reused across features).
+4. In apps, never write Tailwind utilities in `className`; use semantic class names and style them with `@apply` in `globals.css` or `src/styles/<feature>/<Component>.css` (mirroring the component path).
 5. Define routes and metadata via `ROUTES`; never hard-code URLs or titles.
 6. Default to Server Components; add `'use client'` only when required.
 7. Shared Next.js config changes go in `packages/config/src/nextConfig.ts`; shared app-agnostic values (email, domain, ...) go in `packages/config/src/index.ts`.

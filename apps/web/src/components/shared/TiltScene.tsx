@@ -3,7 +3,7 @@
 import { type ReactNode, useEffect, useRef } from 'react';
 import * as THREE from 'three';
 import { cn } from '@healthkoins/design/lib/utils';
-import '@/styles/TiltScene.css';
+import '@/styles/shared/TiltScene.css';
 
 const EASE = 0.08;
 const FOV = 30;
